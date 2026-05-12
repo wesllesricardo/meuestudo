@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>PMAL 2026 — Central de Estudos</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
@@ -20,261 +20,265 @@
   --r:     #ff4f4f;
   --b:     #4f8eff;
   --p:     #b06aff;
-  --text:  #b8bcd8;
-  --muted: #5a5f7e;
-  --white: #e8ebf8;
+  --text:  #c8ccdf;
+  --muted: #6a6f90;
+  --white: #eef0fa;
   --mono:  'Share Tech Mono', monospace;
   --head:  'Barlow Condensed', sans-serif;
   --body:  'Barlow', sans-serif;
+  --base:  17px;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
+html{font-size:var(--base);scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--white);font-family:var(--body);min-height:100vh;overflow-x:hidden;}
 
-/* scanlines */
-body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.025) 0,rgba(0,0,0,0.025) 1px,transparent 1px,transparent 3px);pointer-events:none;z-index:9998;}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.02) 0,rgba(0,0,0,0.02) 1px,transparent 1px,transparent 3px);pointer-events:none;z-index:9998;}
 
 /* ── HEADER ── */
-.hdr{background:var(--bg2);border-bottom:1px solid var(--line);padding:0;}
-.hdr-top{padding:16px 16px 0;display:flex;gap:12px;justify-content:space-between;align-items:flex-start;}
-.hdr-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--g);background:var(--gdim);border:1px solid rgba(0,229,160,.2);padding:3px 9px;border-radius:2px;margin-bottom:8px;}
-.hdr-badge i{width:5px;height:5px;background:var(--g);border-radius:50%;display:inline-block;animation:blink 1.4s ease-in-out infinite;}
+.hdr{background:var(--bg2);border-bottom:1px solid var(--line);}
+.hdr-top{padding:20px 18px 0;display:flex;gap:14px;justify-content:space-between;align-items:flex-start;}
+.hdr-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--g);background:var(--gdim);border:1px solid rgba(0,229,160,.2);padding:4px 11px;border-radius:2px;margin-bottom:10px;}
+.hdr-badge i{width:6px;height:6px;background:var(--g);border-radius:50%;display:inline-block;animation:blink 1.4s ease-in-out infinite;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
-.hdr-title{font-family:var(--head);font-size:42px;font-weight:800;line-height:.9;letter-spacing:1px;}
+.hdr-title{font-family:var(--head);font-size:52px;font-weight:800;line-height:.9;letter-spacing:1px;}
 .hdr-title span{color:var(--g);}
-.hdr-sub{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:5px;letter-spacing:1px;}
+.hdr-sub{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:1px;}
 
-/* countdown */
-.cd{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
-.cd-nums{display:flex;align-items:center;gap:4px;}
+.cd{display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+.cd-nums{display:flex;align-items:center;gap:5px;}
 .cd-box{text-align:center;}
-.cd-n{font-family:var(--mono);font-size:26px;color:var(--g);line-height:1;}
-.cd-l{font-family:var(--mono);font-size:7px;color:var(--muted);letter-spacing:1px;}
-.cd-sep{font-family:var(--mono);font-size:18px;color:var(--line2);line-height:1.2;}
-.cd-date{font-family:var(--mono);font-size:10px;color:var(--y);background:rgba(255,201,74,.08);border:1px solid rgba(255,201,74,.2);padding:2px 8px;border-radius:2px;}
+.cd-n{font-family:var(--mono);font-size:30px;color:var(--g);line-height:1;}
+.cd-l{font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:1px;}
+.cd-sep{font-family:var(--mono);font-size:20px;color:var(--line2);line-height:1.3;}
+.cd-date{font-family:var(--mono);font-size:11px;color:var(--y);background:rgba(255,201,74,.08);border:1px solid rgba(255,201,74,.2);padding:3px 10px;border-radius:2px;}
 
-/* nav */
-.nav{display:flex;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);padding:0 4px;}
+.nav{display:flex;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);padding:0 4px;margin-top:16px;}
 .nav::-webkit-scrollbar{display:none;}
-.nb{flex:0 0 auto;font-family:var(--mono);font-size:9px;letter-spacing:1.5px;color:var(--muted);background:none;border:none;padding:11px 14px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;}
+.nb{flex:0 0 auto;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--muted);background:none;border:none;padding:13px 16px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;}
 .nb:hover{color:var(--white);}
 .nb.on{color:var(--g);border-bottom-color:var(--g);}
 
 /* ── PAGES ── */
-.page{display:none;padding:14px 14px 60px;max-width:560px;margin:0 auto;}
+.page{display:none;padding:18px 18px 80px;max-width:620px;margin:0 auto;}
 .page.on{display:block;}
 
-/* ── SECTION TITLE ── */
-.st{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--g);margin:22px 0 10px;display:flex;align-items:center;gap:8px;text-transform:uppercase;}
+.st{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--g);margin:26px 0 12px;display:flex;align-items:center;gap:8px;text-transform:uppercase;}
 .st::after{content:'';flex:1;height:1px;background:var(--line);}
-.st.first{margin-top:4px;}
+.st.first{margin-top:6px;}
 
-/* ── BASE CARDS ── */
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:8px;}
-.alert{padding:11px 13px;border-left:3px solid var(--r);background:rgba(255,79,79,.05);border-radius:0 7px 7px 0;margin-bottom:7px;font-size:12px;color:#ffb8b8;line-height:1.5;}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:16px;margin-bottom:10px;}
+.alert{padding:13px 15px;border-left:3px solid var(--r);background:rgba(255,79,79,.05);border-radius:0 8px 8px 0;margin-bottom:9px;font-size:13px;color:#ffb8b8;line-height:1.6;}
 .alert strong{color:var(--r);}
-.warn{padding:11px 13px;border-left:3px solid var(--y);background:rgba(255,201,74,.05);border-radius:0 7px 7px 0;margin-bottom:7px;font-size:12px;color:#ffe8a0;line-height:1.5;}
+.warn{padding:13px 15px;border-left:3px solid var(--y);background:rgba(255,201,74,.05);border-radius:0 8px 8px 0;margin-bottom:9px;font-size:13px;color:#ffe8a0;line-height:1.6;}
 .warn strong{color:var(--y);}
-.ok{padding:11px 13px;border-left:3px solid var(--g);background:var(--gdim);border-radius:0 7px 7px 0;margin-bottom:7px;font-size:12px;color:#a0ffe0;line-height:1.5;}
+.ok{padding:13px 15px;border-left:3px solid var(--g);background:var(--gdim);border-radius:0 8px 8px 0;margin-bottom:9px;font-size:13px;color:#a0ffe0;line-height:1.6;}
 .ok strong{color:var(--g);}
 
-/* ── STATS ── */
-.sg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;}
-.sv{background:var(--bg3);border:1px solid var(--line);border-radius:7px;padding:12px;}
-.sv-n{font-family:var(--mono);font-size:28px;line-height:1;}
-.sv-l{font-size:11px;color:var(--text);margin-top:3px;line-height:1.3;}
-.sv-s{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:3px;letter-spacing:.5px;}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px;}
+.sv{background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:14px;}
+.sv-n{font-family:var(--mono);font-size:32px;line-height:1;}
+.sv-l{font-size:13px;color:var(--text);margin-top:4px;line-height:1.3;}
+.sv-s{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:.5px;}
 
-/* ── ETAPAS ── */
-.etapa{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;background:var(--bg3);border:1px solid var(--line);border-radius:7px;margin-bottom:6px;}
-.dot{width:8px;height:8px;border-radius:50%;margin-top:3px;flex-shrink:0;}
+.etapa{display:flex;align-items:flex-start;gap:12px;padding:11px 13px;background:var(--bg3);border:1px solid var(--line);border-radius:8px;margin-bottom:7px;}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:4px;flex-shrink:0;}
 .dg{background:var(--g);box-shadow:0 0 8px var(--g);}
 .dy{background:var(--y);box-shadow:0 0 8px var(--y);}
 .dm{background:var(--line2);}
-.etapa-t{font-size:12px;font-weight:600;}
-.etapa-s{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:2px;letter-spacing:.5px;}
+.etapa-t{font-size:14px;font-weight:600;}
+.etapa-s{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:.5px;}
 
-/* ── PROGRESSO ── */
-.pb{height:4px;background:var(--line2);border-radius:2px;overflow:hidden;margin:7px 0 3px;}
-.pb-f{height:100%;border-radius:2px;transition:width .5s;}
-.pb-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--muted);}
+.pb{height:5px;background:var(--line2);border-radius:3px;overflow:hidden;margin:8px 0 4px;}
+.pb-f{height:100%;border-radius:3px;transition:width .5s;}
+.pb-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--muted);}
 
-/* ══════════════════════════
-   MATÉRIAS / TRACKER
-══════════════════════════ */
-.disc-row{background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:6px;transition:border-color .2s;}
-.disc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
-.disc-name{font-family:var(--head);font-size:16px;font-weight:700;line-height:1.2;}
-.disc-meta{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:2px;letter-spacing:.5px;}
-.disc-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
-.disc-pct{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--g);line-height:1;}
-.tag{font-family:var(--mono);font-size:8px;letter-spacing:1px;padding:2px 7px;border-radius:2px;font-weight:600;}
+/* ── MATÉRIAS ── */
+.disc-row{background:var(--bg3);border:1px solid var(--line);border-radius:9px;padding:14px;margin-bottom:8px;}
+.disc-name{font-family:var(--head);font-size:19px;font-weight:700;line-height:1.2;}
+.disc-meta{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:.5px;}
+.disc-right{display:flex;align-items:center;gap:9px;flex-shrink:0;}
+.disc-pct{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--g);line-height:1;}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:1px;padding:3px 8px;border-radius:2px;font-weight:600;}
 .tg{background:rgba(0,229,160,.1);color:var(--g);border:1px solid rgba(0,229,160,.25);}
 .ty{background:rgba(255,201,74,.1);color:var(--y);border:1px solid rgba(255,201,74,.25);}
 .tr{background:rgba(255,79,79,.1);color:var(--r);border:1px solid rgba(255,79,79,.25);}
 .tb{background:rgba(79,142,255,.1);color:var(--b);border:1px solid rgba(79,142,255,.25);}
 .tm{background:rgba(90,95,126,.1);color:var(--muted);border:1px solid var(--line);}
-.disc-slider{width:100%;margin-top:8px;-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;background:var(--line2);outline:none;cursor:pointer;}
-.disc-slider::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;cursor:pointer;}
-
-/* accordion topicos */
-.acc-btn{width:100%;background:none;border:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:8px 0 0;gap:8px;}
-.acc-label{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--muted);}
-.acc-arrow{font-size:10px;color:var(--g);transition:transform .2s;}
+.disc-slider{width:100%;margin-top:9px;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:var(--line2);outline:none;cursor:pointer;}
+.disc-slider::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;cursor:pointer;}
+.acc-btn{width:100%;background:none;border:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:9px 0 0;gap:8px;}
+.acc-label{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--muted);}
+.acc-arrow{font-size:11px;color:var(--g);transition:transform .2s;}
 .acc-arrow.open{transform:rotate(90deg);}
-.acc-body{display:none;padding:8px 0 4px;}
+.acc-body{display:none;padding:9px 0 4px;}
 .acc-body.open{display:block;}
 .topico-list{list-style:none;}
-.topico-list li{font-size:11px;color:var(--text);padding:4px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;line-height:1.5;}
+.topico-list li{font-size:12px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--line);display:flex;gap:9px;line-height:1.5;}
 .topico-list li:last-child{border-bottom:none;}
 .topico-list li::before{content:'▸';color:var(--g);flex-shrink:0;}
-.topico-sub{margin-left:12px;font-size:10px;color:var(--muted);display:block;margin-top:2px;}
+.topico-sub{margin-left:13px;font-size:11px;color:var(--muted);display:block;margin-top:3px;}
 
-/* chart */
-.chart-wrap{background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:8px;}
-.chart-t{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--muted);margin-bottom:10px;}
-.bar-chart{display:flex;align-items:flex-end;gap:5px;height:70px;}
-.bc-col{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;}
-.bc-bar{width:100%;border-radius:2px 2px 0 0;transition:height .4s;min-height:2px;}
-.bc-lbl{font-family:var(--mono);font-size:6px;color:var(--muted);}
-.bc-v{font-family:var(--mono);font-size:7px;}
+.chart-wrap{background:var(--bg3);border:1px solid var(--line);border-radius:9px;padding:14px;margin-bottom:10px;}
+.chart-t{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:12px;}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:80px;}
+.bc-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.bc-bar{width:100%;border-radius:3px 3px 0 0;transition:height .4s;min-height:2px;}
+.bc-lbl{font-family:var(--mono);font-size:7px;color:var(--muted);}
+.bc-v{font-family:var(--mono);font-size:8px;}
 
-/* ══════════════════════════
-   QUESTÕES IA
-══════════════════════════ */
-.q-cfg{background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:10px;}
-.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0;}
-.qchip{padding:7px 10px;border-radius:5px;border:1px solid var(--line);background:var(--bg4);color:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:.5px;cursor:pointer;transition:all .15s;text-align:center;}
+/* ── QUESTÕES ── */
+.q-cfg{background:var(--bg3);border:1px solid var(--line);border-radius:9px;padding:16px;margin-bottom:12px;}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0;}
+.qchip{padding:9px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg4);color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.5px;cursor:pointer;transition:all .15s;text-align:center;}
 .qchip.sel{border-color:var(--g);background:var(--gdim);color:var(--g);}
-.btn{width:100%;padding:11px;border-radius:7px;border:none;cursor:pointer;font-family:var(--head);font-size:14px;font-weight:700;letter-spacing:.5px;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px;}
+.btn{width:100%;padding:13px;border-radius:8px;border:none;cursor:pointer;font-family:var(--head);font-size:16px;font-weight:700;letter-spacing:.5px;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;}
 .btn-g{background:var(--g);color:var(--bg);}
 .btn-g:hover{background:var(--g2);}
 .btn-g:disabled{background:var(--line2);color:var(--muted);cursor:not-allowed;}
 .btn-o{background:transparent;border:1px solid var(--line2);color:var(--text);}
 .btn-o:hover{border-color:var(--g);color:var(--g);}
-.btn-sm{padding:7px 14px;width:auto;font-size:11px;}
-
-.q-card{background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:8px;}
-.q-num{font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:2px;margin-bottom:6px;}
-.q-disc-tag{display:inline-block;font-family:var(--mono);font-size:8px;color:var(--b);background:rgba(79,142,255,.08);border:1px solid rgba(79,142,255,.2);padding:2px 7px;border-radius:2px;margin-bottom:9px;}
-.q-txt{font-size:13px;color:var(--white);line-height:1.65;margin-bottom:12px;}
-.q-acts{display:flex;gap:6px;}
-.qb{flex:1;padding:9px 6px;border-radius:6px;border:2px solid var(--line);background:transparent;color:var(--text);font-family:var(--head);font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;}
+.btn-sm{padding:9px 16px;width:auto;font-size:13px;}
+.q-card{background:var(--bg3);border:1px solid var(--line);border-radius:9px;padding:16px;margin-bottom:10px;}
+.q-num{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:7px;}
+.q-disc-tag{display:inline-block;font-family:var(--mono);font-size:9px;color:var(--b);background:rgba(79,142,255,.08);border:1px solid rgba(79,142,255,.2);padding:3px 9px;border-radius:2px;margin-bottom:11px;}
+.q-txt{font-size:14px;color:var(--white);line-height:1.7;margin-bottom:14px;}
+.q-acts{display:flex;gap:7px;}
+.qb{flex:1;padding:11px 7px;border-radius:7px;border:2px solid var(--line);background:transparent;color:var(--text);font-family:var(--head);font-size:15px;font-weight:700;cursor:pointer;transition:all .15s;}
 .qb.c:hover,.qb.c.on{border-color:var(--g);background:rgba(0,229,160,.07);color:var(--g);}
 .qb.e:hover,.qb.e.on{border-color:var(--r);background:rgba(255,79,79,.07);color:var(--r);}
 .qb.w:hover,.qb.w.on{border-color:var(--muted);background:rgba(90,95,126,.07);color:var(--muted);}
-.q-fb{margin-top:10px;padding:11px;border-radius:6px;font-size:12px;line-height:1.5;display:none;}
+.q-fb{margin-top:12px;padding:13px;border-radius:7px;font-size:13px;line-height:1.6;display:none;}
 .q-fb.show{display:block;}
 .q-fb.ok{background:rgba(0,229,160,.06);border:1px solid rgba(0,229,160,.2);color:#a0ffe0;}
 .q-fb.ko{background:rgba(255,79,79,.06);border:1px solid rgba(255,79,79,.2);color:#ffb8b8;}
 .q-fb.ne{background:rgba(90,95,126,.07);border:1px solid var(--line);color:var(--text);}
-.q-fb-g{font-family:var(--head);font-size:14px;font-weight:700;margin-bottom:4px;}
-.q-sbar{display:flex;gap:8px;align-items:center;background:var(--bg3);border-radius:7px;padding:9px 12px;margin-bottom:10px;}
-.q-sn{font-family:var(--mono);font-size:17px;font-weight:700;line-height:1;}
-.q-sl{font-family:var(--mono);font-size:7px;color:var(--muted);letter-spacing:1px;}
-.qdiv{width:1px;height:24px;background:var(--line);}
+.q-fb-g{font-family:var(--head);font-size:16px;font-weight:700;margin-bottom:5px;}
+.q-sbar{display:flex;gap:10px;align-items:center;background:var(--bg3);border-radius:8px;padding:11px 14px;margin-bottom:12px;}
+.q-sn{font-family:var(--mono);font-size:20px;font-weight:700;line-height:1;}
+.q-sl{font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:1px;}
+.qdiv{width:1px;height:28px;background:var(--line);}
 .spin{animation:spin .8s linear infinite;display:inline-block;}
 @keyframes spin{to{transform:rotate(360deg);}}
-.q-load{text-align:center;padding:28px;color:var(--muted);font-family:var(--mono);font-size:10px;}
+.q-load{text-align:center;padding:32px;color:var(--muted);font-family:var(--mono);font-size:12px;}
 
-/* ══════════════════════════
-   SIMULADOR
-══════════════════════════ */
-.sim-ctrls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:12px;}
-.sim-ctrl{background:var(--bg3);border:1px solid var(--line);border-radius:7px;padding:11px;text-align:center;}
-.sim-ctrl-l{font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:1px;margin-bottom:7px;}
-.sim-in{width:58px;background:var(--bg4);border:1px solid var(--line2);border-radius:5px;color:var(--white);font-family:var(--mono);font-size:20px;font-weight:700;text-align:center;padding:4px;outline:none;}
+/* ── SIMULADOR ── */
+.sim-ctrls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:14px;}
+.sim-ctrl{background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:13px;text-align:center;}
+.sim-ctrl-l{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:9px;}
+.sim-in{width:64px;background:var(--bg4);border:1px solid var(--line2);border-radius:6px;color:var(--white);font-family:var(--mono);font-size:22px;font-weight:700;text-align:center;padding:5px;outline:none;}
 .sim-in:focus{border-color:var(--g);}
-.sim-display{background:var(--bg3);border:1px solid var(--line2);border-radius:10px;padding:18px;text-align:center;margin-bottom:10px;}
-.sim-pts{font-family:var(--mono);font-size:54px;font-weight:700;line-height:1;}
+.sim-display{background:var(--bg3);border:1px solid var(--line2);border-radius:11px;padding:20px;text-align:center;margin-bottom:12px;}
+.sim-pts{font-family:var(--mono);font-size:60px;font-weight:700;line-height:1;}
 .sim-pts.p{color:var(--g);}.sim-pts.f{color:var(--r);}
-.sim-lbl{font-size:11px;color:var(--muted);margin-top:3px;}
-.sim-det{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px;}
-.sim-d{background:var(--bg4);border-radius:6px;padding:9px;text-align:center;}
-.sim-d-n{font-family:var(--mono);font-size:18px;font-weight:700;}
-.sim-d-l{font-size:10px;color:var(--muted);margin-top:2px;}
-.corte-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);}
+.sim-lbl{font-size:13px;color:var(--muted);margin-top:4px;}
+.sim-det{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;}
+.sim-d{background:var(--bg4);border-radius:7px;padding:11px;text-align:center;}
+.sim-d-n{font-family:var(--mono);font-size:20px;font-weight:700;}
+.sim-d-l{font-size:11px;color:var(--muted);margin-top:3px;}
+.corte-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);}
 .corte-row:last-child{border-bottom:none;}
-.corte-n{font-size:11px;color:var(--text);}
-.corte-v{font-family:var(--mono);font-size:12px;font-weight:700;}
+.corte-n{font-size:13px;color:var(--text);}
+.corte-v{font-family:var(--mono);font-size:13px;font-weight:700;}
 
-/* ══════════════════════════
-   FLASHCARDS
-══════════════════════════ */
-.fc-filter{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
-.fcf{padding:4px 10px;border-radius:4px;border:1px solid var(--line);background:var(--bg3);color:var(--muted);font-family:var(--mono);font-size:8px;letter-spacing:1px;cursor:pointer;transition:all .15s;}
+/* ── FLASHCARDS ── */
+.fc-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.fcf{padding:5px 12px;border-radius:4px;border:1px solid var(--line);background:var(--bg3);color:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:1px;cursor:pointer;transition:all .15s;}
 .fcf.on{border-color:var(--g);color:var(--g);background:var(--gdim);}
-.fc-wrap{perspective:1000px;margin-bottom:10px;}
-.fc-card{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:20px;min-height:130px;cursor:pointer;position:relative;transition:transform .35s;transform-style:preserve-3d;}
-.fc-card:hover{box-shadow:0 0 18px rgba(0,229,160,.07);}
+.fc-wrap{perspective:1000px;margin-bottom:12px;}
+.fc-card{background:var(--bg3);border:1px solid var(--line);border-radius:11px;padding:22px;min-height:150px;cursor:pointer;position:relative;transition:transform .35s;transform-style:preserve-3d;}
+.fc-card:hover{box-shadow:0 0 20px rgba(0,229,160,.07);}
 .fc-card.flip{transform:rotateY(180deg);}
-.fc-front,.fc-back{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
-.fc-back{transform:rotateY(180deg);background:var(--bg3);border-radius:10px;}
-.fc-cat{font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:2px;margin-bottom:8px;}
-.fc-q{font-family:var(--head);font-size:17px;font-weight:700;line-height:1.4;}
-.fc-a{font-size:12px;color:var(--text);line-height:1.6;}
-.fc-hint{position:absolute;bottom:10px;right:12px;font-family:var(--mono);font-size:8px;color:var(--muted);}
-.fc-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;}
-.fc-nb{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);color:var(--text);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.fc-front,.fc-back{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.fc-back{transform:rotateY(180deg);background:var(--bg3);border-radius:11px;}
+.fc-cat{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:10px;}
+.fc-q{font-family:var(--head);font-size:20px;font-weight:700;line-height:1.4;}
+.fc-a{font-size:13px;color:var(--text);line-height:1.7;}
+.fc-hint{position:absolute;bottom:12px;right:14px;font-family:var(--mono);font-size:9px;color:var(--muted);}
+.fc-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px;}
+.fc-nb{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);color:var(--text);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
 .fc-nb:hover{border-color:var(--g);color:var(--g);}
-.fc-ctr{font-family:var(--mono);font-size:10px;color:var(--muted);}
-.fc-result{display:flex;gap:6px;margin-bottom:10px;}
-.fc-rb{flex:1;padding:8px;border-radius:6px;border:1px solid var(--line);background:transparent;font-family:var(--head);font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;}
+.fc-ctr{font-family:var(--mono);font-size:13px;color:var(--muted);}
+.fc-result{display:flex;gap:8px;margin-bottom:12px;}
+.fc-rb{flex:1;padding:10px;border-radius:7px;border:1px solid var(--line);background:transparent;font-family:var(--head);font-size:14px;font-weight:700;cursor:pointer;transition:all .15s;}
 .fc-rb.sei{border-color:var(--g);color:var(--g);}.fc-rb.sei:hover{background:rgba(0,229,160,.07);}
 .fc-rb.nao{border-color:var(--r);color:var(--r);}.fc-rb.nao:hover{background:rgba(255,79,79,.07);}
 
-/* ══════════════════════════
-   REDAÇÃO
-══════════════════════════ */
-.red-tema{background:var(--bg3);border:1px solid var(--line2);border-radius:8px;padding:12px;margin-bottom:10px;}
-.red-tema-l{font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:2px;margin-bottom:4px;}
-.red-tema-t{font-family:var(--head);font-size:17px;font-weight:700;line-height:1.3;}
-.red-struct{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;margin-bottom:10px;}
-.rs{background:var(--bg3);border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center;}
-.rs-n{font-family:var(--mono);font-size:7px;color:var(--g);letter-spacing:1px;}
-.rs-l{font-size:10px;color:var(--text);margin-top:2px;line-height:1.3;}
-.rs-c{font-family:var(--mono);font-size:8px;color:var(--muted);margin-top:2px;}
-.red-meta{display:flex;gap:8px;margin-bottom:8px;}
-.red-mv{background:var(--bg3);border:1px solid var(--line);border-radius:6px;padding:9px 12px;text-align:center;flex:1;}
-.red-mn{font-family:var(--mono);font-size:22px;font-weight:700;line-height:1;}
-.red-ml{font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:1px;}
-.red-area{width:100%;min-height:200px;background:var(--bg3);border:1px solid var(--line);border-radius:8px;color:var(--white);font-family:var(--body);font-size:13px;line-height:1.8;padding:12px;resize:vertical;outline:none;transition:border-color .2s;}
+/* ── REDAÇÃO ── */
+.red-tema{background:var(--bg3);border:1px solid var(--line2);border-radius:9px;padding:14px;margin-bottom:12px;}
+.red-tema-l{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:5px;}
+.red-tema-t{font-family:var(--head);font-size:20px;font-weight:700;line-height:1.3;}
+.red-struct{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-bottom:12px;}
+.rs{background:var(--bg3);border:1px solid var(--line);border-radius:7px;padding:9px;text-align:center;}
+.rs-n{font-family:var(--mono);font-size:8px;color:var(--g);letter-spacing:1px;}
+.rs-l{font-size:11px;color:var(--text);margin-top:3px;line-height:1.3;}
+.rs-c{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:3px;}
+.red-meta{display:flex;gap:9px;margin-bottom:10px;}
+.red-mv{background:var(--bg3);border:1px solid var(--line);border-radius:7px;padding:11px 14px;text-align:center;flex:1;}
+.red-mn{font-family:var(--mono);font-size:26px;font-weight:700;line-height:1;}
+.red-ml{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:1px;}
+.red-area{width:100%;min-height:220px;background:var(--bg3);border:1px solid var(--line);border-radius:9px;color:var(--white);font-family:var(--body);font-size:14px;line-height:1.8;padding:14px;resize:vertical;outline:none;transition:border-color .2s;}
 .red-area:focus{border-color:var(--line2);}
-.red-fb{margin-top:10px;background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:12px;display:none;}
+.red-fb{margin-top:12px;background:var(--bg3);border:1px solid var(--line);border-radius:9px;padding:14px;display:none;}
 .red-fb.show{display:block;}
-.rfi{padding:7px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--text);line-height:1.5;}
+.rfi{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--text);line-height:1.6;}
 .rfi:last-child{border-bottom:none;}
 .rfi.ok strong{color:var(--g);}.rfi.warn strong{color:var(--y);}.rfi.err strong{color:var(--r);}
 
-/* ══════════════════════════
-   CRONOGRAMA
-══════════════════════════ */
-.crono-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px;}
-.ctab{padding:5px 11px;border-radius:4px;border:1px solid var(--line);background:var(--bg3);color:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:1px;cursor:pointer;transition:all .15s;}
-.ctab.on{border-color:var(--g);color:var(--g);background:var(--gdim);}
-.cc{display:none;}.cc.on{display:block;}
-.dia-hdr{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--muted);padding:8px 0 4px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;}
-.ddot{width:5px;height:5px;border-radius:50%;background:var(--g);}
-.slot{display:flex;gap:8px;padding:8px 10px;background:var(--bg3);border-radius:6px;margin-bottom:3px;border-left:3px solid transparent;align-items:flex-start;}
-.sl-t{font-family:var(--mono);font-size:8px;color:var(--muted);min-width:78px;margin-top:1px;}
-.sl-n{font-family:var(--head);font-size:14px;font-weight:700;}
-.sl-d{font-size:10px;color:var(--muted);margin-top:1px;}
+/* ════════════════════════════════
+   CRONOGRAMA AUTOMÁTICO
+════════════════════════════════ */
+.crono-hoje{
+  background:linear-gradient(135deg,rgba(0,229,160,.08),rgba(0,229,160,.03));
+  border:1px solid rgba(0,229,160,.25);border-radius:11px;padding:18px;margin-bottom:16px;
+}
+.crono-hoje-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.crono-hoje-data{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--g);}
+.crono-hoje-sem{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:3px;}
+.crono-hoje-dias{font-family:var(--mono);font-size:11px;color:var(--y);text-align:right;}
+
+.hoje-slot{
+  display:flex;gap:12px;padding:13px 14px;
+  background:rgba(255,255,255,.03);border-radius:8px;margin-bottom:7px;
+  border-left:4px solid transparent;align-items:flex-start;
+}
+.hoje-slot-time{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:88px;margin-top:2px;flex-shrink:0;}
+.hoje-slot-info{}
+.hoje-slot-disc{font-family:var(--head);font-size:18px;font-weight:700;line-height:1.2;}
+.hoje-slot-topico{font-size:13px;color:var(--text);margin-top:4px;line-height:1.5;}
+.hoje-slot-lei{font-family:var(--mono);font-size:10px;color:var(--g);margin-top:4px;letter-spacing:.5px;}
+
 .s-lp{border-color:#4fc3f7}.s-mat{border-color:#ff8a65}.s-dir{border-color:#ba68c8}
 .s-info{border-color:#4db6ac}.s-al{border-color:#ffb74d}.s-leg{border-color:#f06292}
 .s-dh{border-color:#aed581}.s-rev{border-color:var(--g)}.s-red{border-color:var(--y)}
-.s-desc{opacity:.5}.s-sim{border-color:var(--b)}
+.s-desc{opacity:.5;border-color:var(--line)}.s-sim{border-color:var(--b)}.s-pp{border-color:#e57373}
+.s-pm{border-color:#80deea}.s-adm{border-color:#ce93d8}
 
-/* scrollbar */
-::-webkit-scrollbar{width:3px;height:3px;}
+.crono-nav{display:flex;gap:8px;align-items:center;margin-bottom:14px;}
+.crono-nav-btn{padding:8px 16px;border-radius:6px;border:1px solid var(--line2);background:var(--bg3);color:var(--text);font-family:var(--mono);font-size:10px;letter-spacing:1px;cursor:pointer;transition:all .15s;}
+.crono-nav-btn:hover{border-color:var(--g);color:var(--g);}
+.crono-nav-btn.on{border-color:var(--g);color:var(--g);background:var(--gdim);}
+.crono-nav-info{font-family:var(--mono);font-size:11px;color:var(--muted);flex:1;text-align:center;}
+
+.semana-block{margin-bottom:20px;}
+.semana-titulo{font-family:var(--head);font-size:20px;font-weight:800;letter-spacing:1px;color:var(--white);margin-bottom:4px;}
+.semana-fase{font-family:var(--mono);font-size:10px;color:var(--y);letter-spacing:1px;margin-bottom:12px;}
+.dia-bloco{margin-bottom:10px;}
+.dia-hdr{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--muted);padding:8px 0 5px;border-top:1px solid var(--line);display:flex;gap:9px;align-items:center;}
+.ddot{width:6px;height:6px;border-radius:50%;background:var(--g);}
+.slot{display:flex;gap:10px;padding:10px 12px;background:var(--bg3);border-radius:7px;margin-bottom:4px;border-left:3px solid transparent;align-items:flex-start;}
+.sl-t{font-family:var(--mono);font-size:10px;color:var(--muted);min-width:84px;margin-top:2px;flex-shrink:0;}
+.sl-n{font-family:var(--head);font-size:16px;font-weight:700;line-height:1.2;}
+.sl-d{font-size:12px;color:var(--muted);margin-top:2px;}
+.sl-lei{font-family:var(--mono);font-size:10px;color:var(--g);margin-top:3px;}
+
+select{background:var(--bg4);border:1px solid var(--line2);color:var(--white);border-radius:6px;padding:6px 11px;font-family:var(--mono);font-size:11px;outline:none;}
+::-webkit-scrollbar{width:4px;height:4px;}
 ::-webkit-scrollbar-track{background:var(--bg);}
 ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:2px;}
-
-select{background:var(--bg4);border:1px solid var(--line2);color:var(--white);border-radius:5px;padding:5px 10px;font-family:var(--mono);font-size:10px;outline:none;}
 </style>
 </head>
 <body>
 
-<!-- ══ HEADER ══ -->
 <div class="hdr">
   <div class="hdr-top">
     <div>
@@ -305,336 +309,226 @@ select{background:var(--bg4);border:1px solid var(--line2);color:var(--white);bo
   </div>
 </div>
 
-<!-- ══════════════════════════════════════
-     VISÃO
-══════════════════════════════════════ -->
+<!-- VISÃO -->
 <div id="p-visao" class="page on">
   <div class="st first">STATUS DO CONCURSO</div>
   <div class="etapa"><div class="dot dg"></div><div><div class="etapa-t">Edital publicado</div><div class="etapa-s">MAR 2026 · CEBRASPE · SOLDADO PM AL</div></div></div>
   <div class="etapa"><div class="dot dg"></div><div><div class="etapa-t">Inscrições encerradas</div><div class="etapa-s">ATÉ 30 ABR 2026</div></div></div>
-  <div class="etapa"><div class="dot dy"></div><div><div class="etapa-t">⚡ VOCÊ ESTÁ AQUI — Estudando</div><div class="etapa-s">~70 DIAS PARA A PROVA</div></div></div>
+  <div class="etapa"><div class="dot dy"></div><div><div class="etapa-t">⚡ VOCÊ ESTÁ AQUI — Estudando</div><div class="etapa-s" id="visao-dias">Calculando dias...</div></div></div>
   <div class="etapa"><div class="dot dm"></div><div><div class="etapa-t">Prova objetiva (P1+P2) + Discursiva</div><div class="etapa-s">19 JUL 2026 · TARDE · MACEIÓ / ARAPIRACA</div></div></div>
   <div class="etapa"><div class="dot dm"></div><div><div class="etapa-t">TAF + Exame Médico + Psicológico</div><div class="etapa-s">DATA A CONFIRMAR PELA PMAL</div></div></div>
-  <div class="etapa"><div class="dot dm"></div><div><div class="etapa-t">Investigação Social + Curso de Formação</div><div class="etapa-s">APÓS APROVAÇÃO NAS FASES ANTERIORES</div></div></div>
-
   <div class="st">NÚMEROS DA PROVA</div>
   <div class="sg">
-    <div class="sv"><div class="sv-n" style="color:var(--g)">120</div><div class="sv-l">itens objetivos certo/errado</div><div class="sv-s">P1: 50 BÁSICO · P2: 70 ESPECÍFICO</div></div>
+    <div class="sv"><div class="sv-n" style="color:var(--g)">120</div><div class="sv-l">itens certo/errado</div><div class="sv-s">P1: 50 BÁSICO · P2: 70 ESPECÍFICO</div></div>
     <div class="sv"><div class="sv-n" style="color:var(--g)">1.000</div><div class="sv-l">vagas Soldado</div><div class="sv-s">500 IMEDIATAS + CADASTRO RES.</div></div>
-    <div class="sv"><div class="sv-n" style="color:var(--y)">30</div><div class="sv-l">pontos prova discursiva</div><div class="sv-s">MÍNIMO 15 PTS — ELIMINATÓRIO</div></div>
+    <div class="sv"><div class="sv-n" style="color:var(--y)">30</div><div class="sv-l">pontos redação</div><div class="sv-s">MÍNIMO 15 PTS — ELIMINATÓRIO</div></div>
     <div class="sv"><div class="sv-n" style="color:var(--b)">4h30</div><div class="sv-l">duração total</div><div class="sv-s">TURNO DA TARDE</div></div>
   </div>
-
   <div class="st">ALERTAS CRÍTICOS</div>
-  <div class="alert"><strong>⚠ DESCONTO POR ERRO</strong> — Certo = +1pt · Errado = −1pt · Branco = 0. A arte do Cebraspe é saber quando não responder. Nunca chute sem pelo menos 65% de certeza.</div>
-  <div class="alert"><strong>⚠ DISCURSIVA É ELIMINATÓRIA</strong> — Menos de 15/30 na redação = eliminado, mesmo que você arrase na objetiva. Treine todo sábado, sem falta.</div>
-  <div class="warn"><strong>★ LEGISLAÇÃO VALE 20 ITENS (P2)</strong> — Maior bloco isolado da prova. São 18 leis para dominar, incluindo Estatuto PMAL, Regulamento Disciplinar, Lei Maria da Penha, Lei de Drogas, CPB e mais.</div>
-  <div class="warn"><strong>★ MATEMÁTICA MUDOU NO EDITAL 2026</strong> — Saiu raciocínio lógico básico, entrou álgebra linear, juros compostos, taxas equivalentes. Candidatos sem preparo serão surpreendidos.</div>
-  <div class="ok"><strong>★ ATUALIDADES SÓ NA DISCURSIVA</strong> — Não há questões objetivas de atualidades. O tema da redação vem de tópicos atuais: segurança, política, saúde, tecnologia, ecologia, relações internacionais.</div>
-
+  <div class="alert"><strong>⚠ DESCONTO POR ERRO</strong> — Certo = +1pt · Errado = −1pt · Branco = 0. Nunca chute sem pelo menos 65% de certeza.</div>
+  <div class="alert"><strong>⚠ DISCURSIVA ELIMINATÓRIA</strong> — Menos de 15/30 na redação = eliminado mesmo passando na objetiva. Treine todo sábado.</div>
+  <div class="warn"><strong>★ LEGISLAÇÃO = 20 ITENS</strong> — Maior bloco da prova. São 18 leis. Dominar o Estatuto PMAL e o Regulamento Disciplinar é obrigatório.</div>
+  <div class="warn"><strong>★ MATEMÁTICA MUDOU</strong> — Saiu lógica básica, entrou álgebra linear, juros compostos e taxas equivalentes. Prepare-se.</div>
+  <div class="ok"><strong>★ ATUALIDADES SÓ NA REDAÇÃO</strong> — Não cai na objetiva. O tema da discursiva vem de: segurança, política, saúde, tecnologia, ecologia, relações internacionais.</div>
   <div class="st">ESTRATÉGIA CEBRASPE</div>
   <div class="sg">
-    <div class="sv"><div class="sv-n" style="font-size:22px">+1/−1/0</div><div class="sv-l">certo / errado / branco</div><div class="sv-s">FÓRMULA: CERTOS − ERRADOS</div></div>
-    <div class="sv"><div class="sv-n" style="font-size:12px;line-height:1.6;color:var(--y)">NUNCA<br>SEMPRE<br>SOMENTE</div><div class="sv-l">palavras absolutas = quase sempre ERRADO</div></div>
-    <div class="sv"><div class="sv-n" style="font-size:20px">2min</div><div class="sv-l">por item (média)</div><div class="sv-s">DEIXE 40MIN PRA REDAÇÃO</div></div>
-    <div class="sv"><div class="sv-n" style="font-size:14px;line-height:1.4;color:var(--p)">LEIA O ENUNCIADO 2×</div><div class="sv-l">o Cebraspe mente sutilmente</div><div class="sv-s">ATENÇÃO AO CONTEXTO</div></div>
+    <div class="sv"><div class="sv-n" style="font-size:24px">+1/−1/0</div><div class="sv-l">certo / errado / branco</div><div class="sv-s">FÓRMULA: CERTOS − ERRADOS</div></div>
+    <div class="sv"><div class="sv-n" style="font-size:14px;line-height:1.7;color:var(--y)">NUNCA<br>SEMPRE<br>SOMENTE</div><div class="sv-l">palavras absolutas = quase sempre ERRADO</div></div>
+    <div class="sv"><div class="sv-n" style="font-size:22px">2min</div><div class="sv-l">por item (média)</div><div class="sv-s">DEIXE 40MIN PRA REDAÇÃO</div></div>
+    <div class="sv"><div class="sv-n" style="font-size:14px;line-height:1.5;color:var(--p)">LEIA O ENUNCIADO 2×</div><div class="sv-l">o Cebraspe mente sutilmente</div></div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════
-     MATÉRIAS (edital oficial completo)
-══════════════════════════════════════ -->
+<!-- MATÉRIAS -->
 <div id="p-materias" class="page">
   <div class="st first">PROVA 1 — CONHECIMENTOS BÁSICOS (50 itens)</div>
-
-  <!-- LP -->
   <div class="disc-row">
-    <div class="disc-top">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div><div class="disc-name">Língua Portuguesa</div><div class="disc-meta">BÁSICO · 10 ITENS</div></div>
       <div class="disc-right"><span class="tag tg">ALTA PRIORIDADE</span></div>
     </div>
-    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER 6 TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
-    <div class="acc-body">
-      <ul class="topico-list">
-        <li>Compreensão e interpretação de textos de gêneros variados</li>
-        <li>Reconhecimento de tipos e gêneros textuais</li>
-        <li>Domínio da ortografia oficial</li>
-        <li>Domínio dos mecanismos de coesão textual
-          <span class="topico-sub">▸ Referenciação, substituição, repetição, conectores, sequenciação textual</span>
-          <span class="topico-sub">▸ Emprego de tempos e modos verbais</span>
-        </li>
-        <li>Domínio da estrutura morfossintática do período
-          <span class="topico-sub">▸ Classes de palavras · Coordenação · Subordinação · Pontuação</span>
-          <span class="topico-sub">▸ Concordância verbal e nominal · Regência verbal e nominal</span>
-          <span class="topico-sub">▸ Crase · Colocação dos pronomes átonos</span>
-        </li>
-        <li>Reescrita de frases e parágrafos
-          <span class="topico-sub">▸ Significação das palavras · Substituição de palavras/trechos</span>
-          <span class="topico-sub">▸ Reorganização de orações · Reescrita em diferentes gêneros/formalidades</span>
-        </li>
-      </ul>
-    </div>
+    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
+    <div class="acc-body"><ul class="topico-list">
+      <li>Compreensão e interpretação de textos de gêneros variados</li>
+      <li>Reconhecimento de tipos e gêneros textuais</li>
+      <li>Domínio da ortografia oficial</li>
+      <li>Mecanismos de coesão textual<span class="topico-sub">▸ Referenciação, substituição, repetição, conectores, sequenciação</span><span class="topico-sub">▸ Emprego de tempos e modos verbais</span></li>
+      <li>Estrutura morfossintática do período<span class="topico-sub">▸ Classes de palavras · Coordenação · Subordinação · Pontuação</span><span class="topico-sub">▸ Concordância verbal e nominal · Regência verbal e nominal</span><span class="topico-sub">▸ Crase · Colocação dos pronomes átonos</span></li>
+      <li>Reescrita de frases e parágrafos<span class="topico-sub">▸ Significação · Substituição · Reorganização · Reescrita em diferentes gêneros</span></li>
+    </ul></div>
   </div>
-
-  <!-- MAT -->
   <div class="disc-row">
-    <div class="disc-top">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div><div class="disc-name">Matemática</div><div class="disc-meta">BÁSICO · 10 ITENS</div></div>
       <div class="disc-right"><span class="tag tr">NOVO CONTEÚDO 2026</span></div>
     </div>
-    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER 6 TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
-    <div class="acc-body">
-      <ul class="topico-list">
-        <li>Álgebra linear
-          <span class="topico-sub">▸ Conjunto numérico: operações com inteiros, fracionários e decimais</span>
-        </li>
-        <li>Proporções e divisão proporcional</li>
-        <li>Regras de três simples e composta</li>
-        <li>Porcentagem</li>
-        <li>Juros simples e compostos; capitalização e descontos</li>
-        <li>Taxas de juros: nominal, efetiva, equivalentes, proporcionais, real e aparente</li>
-      </ul>
-    </div>
+    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
+    <div class="acc-body"><ul class="topico-list">
+      <li>Álgebra linear — conjunto numérico: inteiros, fracionários e decimais</li>
+      <li>Proporções e divisão proporcional</li>
+      <li>Regras de três simples e composta</li>
+      <li>Porcentagem</li>
+      <li>Juros simples e compostos · capitalização e descontos</li>
+      <li>Taxas de juros: nominal, efetiva, equivalentes, proporcionais, real e aparente</li>
+    </ul></div>
   </div>
-
-  <!-- INFO -->
   <div class="disc-row">
-    <div class="disc-top">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div><div class="disc-name">Noções de Informática</div><div class="disc-meta">BÁSICO · 10 ITENS</div></div>
       <div class="disc-right"><span class="tag ty">MÉDIO PESO</span></div>
     </div>
-    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER 5 TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
-    <div class="acc-body">
-      <ul class="topico-list">
-        <li>Noções de sistema operacional — ambiente Windows</li>
-        <li>Edição de textos, planilhas e apresentações — Microsoft Office</li>
-        <li>Redes de computadores
-          <span class="topico-sub">▸ Internet e intranet · Microsoft Edge, Firefox, Chrome</span>
-          <span class="topico-sub">▸ Microsoft Outlook · Sítios de busca · Grupos de discussão</span>
-          <span class="topico-sub">▸ Redes sociais · Computação em nuvem (cloud computing)</span>
-        </li>
-        <li>Organização e gerenciamento de informações, arquivos, pastas e programas</li>
-        <li>Segurança da informação
-          <span class="topico-sub">▸ Procedimentos de segurança · Malware, vírus, worms e pragas</span>
-          <span class="topico-sub">▸ Antivírus, firewall, anti-spyware · Backup · Cloud storage</span>
-        </li>
-      </ul>
-    </div>
+    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
+    <div class="acc-body"><ul class="topico-list">
+      <li>Sistema operacional — ambiente Windows</li>
+      <li>Edição de textos, planilhas e apresentações — Microsoft Office</li>
+      <li>Redes de computadores<span class="topico-sub">▸ Internet/intranet · Edge, Firefox, Chrome · Outlook</span><span class="topico-sub">▸ Busca · Grupos de discussão · Redes sociais · Cloud computing</span></li>
+      <li>Organização e gerenciamento de informações, arquivos, pastas e programas</li>
+      <li>Segurança da informação<span class="topico-sub">▸ Procedimentos · Malware, vírus, worms · Antivírus, firewall</span><span class="topico-sub">▸ Backup · Cloud storage</span></li>
+    </ul></div>
   </div>
-
-  <!-- AL -->
   <div class="disc-row">
-    <div class="disc-top">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div><div class="disc-name">Conhecimentos de Alagoas</div><div class="disc-meta">BÁSICO · 10 ITENS</div></div>
       <div class="disc-right"><span class="tag ty">MÉDIO PESO</span></div>
     </div>
-    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER 6 TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
-    <div class="acc-body">
-      <ul class="topico-list">
-        <li>Formação histórica de Alagoas
-          <span class="topico-sub">▸ Colonização portuguesa · Economia açucareira</span>
-          <span class="topico-sub">▸ Emancipação política da Capitania de Pernambuco em 1817</span>
-          <span class="topico-sub">▸ Elevação à Província em 1821</span>
-        </li>
-        <li>Quilombo dos Palmares
-          <span class="topico-sub">▸ Formação no período colonial · Resistência à escravidão</span>
-          <span class="topico-sub">▸ Liderança de Zumbi dos Palmares</span>
-        </li>
-        <li>Aspectos geográficos
-          <span class="topico-sub">▸ Litoral, Zona da Mata, Agreste e Sertão · Rio São Francisco</span>
-        </li>
-        <li>Organização político-administrativa
-          <span class="topico-sub">▸ Maceió como capital · Municípios · Poderes Executivo, Legislativo e Judiciário</span>
-        </li>
-        <li>Economia estadual
-          <span class="topico-sub">▸ Agroindústria canavieira · Turismo · Setor de serviços</span>
-        </li>
-        <li>Cultura e patrimônio
-          <span class="topico-sub">▸ Manifestações culturais populares · Patrimônio histórico-cultural alagoano</span>
-        </li>
-      </ul>
-    </div>
+    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
+    <div class="acc-body"><ul class="topico-list">
+      <li>Formação histórica<span class="topico-sub">▸ Colonização portuguesa · Economia açucareira · Emancipação 1817 · Elevação à Província 1821</span></li>
+      <li>Quilombo dos Palmares<span class="topico-sub">▸ Formação colonial · Resistência à escravidão · Liderança de Zumbi</span></li>
+      <li>Aspectos geográficos<span class="topico-sub">▸ Litoral, Zona da Mata, Agreste e Sertão · Rio São Francisco</span></li>
+      <li>Organização político-administrativa<span class="topico-sub">▸ Maceió capital · Municípios · Poderes Executivo, Legislativo e Judiciário</span></li>
+      <li>Economia estadual<span class="topico-sub">▸ Agroindústria canavieira · Turismo · Setor de serviços</span></li>
+      <li>Cultura e patrimônio<span class="topico-sub">▸ Manifestações culturais populares · Patrimônio histórico-cultural</span></li>
+    </ul></div>
   </div>
-
-  <!-- ATUALIDADES -->
   <div class="disc-row">
-    <div class="disc-top">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div><div class="disc-name">Atualidades</div><div class="disc-meta">SOMENTE PROVA DISCURSIVA</div></div>
       <div class="disc-right"><span class="tag tb">SÓ REDAÇÃO</span></div>
     </div>
     <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
-    <div class="acc-body">
-      <ul class="topico-list">
-        <li>Segurança pública · Transportes · Política · Economia</li>
-        <li>Sociedade · Educação · Saúde · Cultura · Tecnologia</li>
-        <li>Energia · Relações internacionais · Desenvolvimento sustentável · Ecologia</li>
-      </ul>
-    </div>
+    <div class="acc-body"><ul class="topico-list">
+      <li>Segurança · Transportes · Política · Economia</li>
+      <li>Sociedade · Educação · Saúde · Cultura · Tecnologia</li>
+      <li>Energia · Relações internacionais · Desenvolvimento sustentável · Ecologia</li>
+    </ul></div>
   </div>
-
   <div class="st">PROVA 2 — CONHECIMENTOS ESPECÍFICOS (70 itens)</div>
-
-  <!-- LEGISLAÇÃO PMAL -->
   <div class="disc-row">
-    <div class="disc-top">
-      <div><div class="disc-name">Legislação Pertinente ao PM/AL</div><div class="disc-meta">ESPECÍFICO · MAIOR BLOCO</div></div>
-      <div class="disc-right"><span class="tag tr">20 ITENS · CRÍTICO</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div><div class="disc-name">Legislação Pertinente ao PM/AL</div><div class="disc-meta">ESPECÍFICO · 20 ITENS · 18 LEIS</div></div>
+      <div class="disc-right"><span class="tag tr">MAIOR BLOCO</span></div>
     </div>
-    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER 18 LEIS DO EDITAL</span><span class="acc-arrow">▸</span></div>
-    <div class="acc-body">
-      <ul class="topico-list">
-        <li><strong style="color:var(--g)">Lei Est. 5.346/1992</strong> — Estatuto dos Policiais Militares do Estado de Alagoas</li>
-        <li><strong style="color:var(--g)">Decreto Est. 37.042/1996</strong> — Regulamento Disciplinar da PMAL</li>
-        <li>Decreto-Lei 2.848/1940 (Código Penal) — Títulos I a III (Parte Geral)</li>
-        <li>Lei 7.716/1989 — Crimes de preconceito de raça ou cor</li>
-        <li>Leis 8.072/1990 e 8.930/1994 — Crimes hediondos</li>
-        <li>Lei 12.850/2013 — Crime organizado</li>
-        <li>Lei 9.455/1997 — Crimes de tortura</li>
-        <li>Lei 9.605/1998 — Crimes contra o meio ambiente</li>
-        <li>Lei 10.826/2003 — Estatuto do Desarmamento</li>
-        <li>Lei 11.343/2006 — Lei de Drogas</li>
-        <li><strong style="color:var(--y)">Lei 11.340/2006 — Lei Maria da Penha</strong></li>
-        <li>Lei 9.503/1997 — Código de Trânsito Brasileiro</li>
-        <li>Lei 8.069/1990 — ECA (Estatuto da Criança e do Adolescente)</li>
-        <li>Lei 13.869/2019 — Abuso de autoridade</li>
-        <li>Lei 7.960/1989 — Prisão temporária</li>
-        <li>Lei 9.099/1995 — Juizados Especiais</li>
-        <li>Lei 10.259/2001 — Juizados Especiais (Justiça Federal)</li>
-        <li><strong style="color:var(--y)">Lei Federal 14.751/2023 — Lei Orgânica da Polícia Militar</strong></li>
-      </ul>
-    </div>
+    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER AS 18 LEIS DO EDITAL</span><span class="acc-arrow">▸</span></div>
+    <div class="acc-body"><ul class="topico-list">
+      <li><strong style="color:var(--g)">Lei Est. 5.346/1992</strong> — Estatuto dos Policiais Militares de Alagoas</li>
+      <li><strong style="color:var(--g)">Decreto Est. 37.042/1996</strong> — Regulamento Disciplinar da PMAL</li>
+      <li>Decreto-Lei 2.848/1940 (Código Penal) — Títulos I a III</li>
+      <li>Lei 7.716/1989 — Crimes de preconceito de raça ou cor</li>
+      <li>Leis 8.072/1990 e 8.930/1994 — Crimes hediondos</li>
+      <li>Lei 12.850/2013 — Crime organizado</li>
+      <li>Lei 9.455/1997 — Crimes de tortura</li>
+      <li>Lei 9.605/1998 — Crimes contra o meio ambiente</li>
+      <li>Lei 10.826/2003 — Estatuto do Desarmamento</li>
+      <li>Lei 11.343/2006 — Lei de Drogas</li>
+      <li><strong style="color:var(--y)">Lei 11.340/2006 — Lei Maria da Penha</strong></li>
+      <li>Lei 9.503/1997 — Código de Trânsito Brasileiro</li>
+      <li>Lei 8.069/1990 — ECA</li>
+      <li>Lei 13.869/2019 — Abuso de autoridade</li>
+      <li>Lei 7.960/1989 — Prisão temporária</li>
+      <li>Lei 9.099/1995 — Juizados Especiais</li>
+      <li>Lei 10.259/2001 — Juizados Especiais Federais</li>
+      <li><strong style="color:var(--y)">Lei 14.751/2023 — Lei Orgânica da Polícia Militar</strong></li>
+    </ul></div>
   </div>
-
-  <!-- DIR CONSTITUCIONAL -->
   <div class="disc-row">
-    <div class="disc-top">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div><div class="disc-name">Noções de Dir. Constitucional</div><div class="disc-meta">ESPECÍFICO · 10 ITENS</div></div>
       <div class="disc-right"><span class="tag tg">ALTA PRIORIDADE</span></div>
     </div>
-    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER 3 TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
-    <div class="acc-body">
-      <ul class="topico-list">
-        <li>Direitos e garantias fundamentais <span class="topico-sub">▸ Art. 5º CF/88 — todos os incisos são cobrados diretamente</span></li>
-        <li>Estrutura e organização do Estado brasileiro <span class="topico-sub">▸ Poderes, organização federativa, competências</span></li>
-        <li>Defesa do Estado e das instituições democráticas <span class="topico-sub">▸ Art. 136–144 CF/88 · Segurança Pública · Polícia Militar</span></li>
-      </ul>
-    </div>
+    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
+    <div class="acc-body"><ul class="topico-list">
+      <li>Direitos e garantias fundamentais<span class="topico-sub">▸ Art. 5º CF/88 — todos os incisos são cobrados diretamente</span></li>
+      <li>Estrutura e organização do Estado brasileiro</li>
+      <li>Defesa do Estado e das instituições democráticas<span class="topico-sub">▸ Art. 136–144 CF/88 · Segurança Pública · Polícia Militar</span></li>
+    </ul></div>
   </div>
-
-  <!-- DIR ADMINISTRATIVO -->
   <div class="disc-row">
-    <div class="disc-top">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div><div class="disc-name">Noções de Dir. Administrativo</div><div class="disc-meta">ESPECÍFICO · 10 ITENS</div></div>
       <div class="disc-right"><span class="tag tg">ALTA PRIORIDADE</span></div>
     </div>
-    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER 10 TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
-    <div class="acc-body">
-      <ul class="topico-list">
-        <li>Princípios — LIMPE e demais princípios implícitos</li>
-        <li>Regime jurídico administrativo</li>
-        <li>Poderes da administração pública</li>
-        <li>Serviço público</li>
-        <li>Atos administrativos</li>
-        <li>Contratos administrativos e licitação</li>
-        <li>Bens públicos</li>
-        <li>Administração direta e indireta</li>
-        <li>Controle da administração pública</li>
-        <li>Responsabilidades do Estado</li>
-      </ul>
-    </div>
+    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
+    <div class="acc-body"><ul class="topico-list">
+      <li>Princípios — LIMPE e implícitos</li><li>Regime jurídico administrativo</li>
+      <li>Poderes da administração pública</li><li>Serviço público</li>
+      <li>Atos administrativos</li><li>Contratos administrativos e licitação</li>
+      <li>Bens públicos</li><li>Administração direta e indireta</li>
+      <li>Controle da administração pública</li><li>Responsabilidades do Estado</li>
+    </ul></div>
   </div>
-
-  <!-- DIR PROC PENAL -->
   <div class="disc-row">
-    <div class="disc-top">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div><div class="disc-name">Noções de Dir. Processual Penal</div><div class="disc-meta">ESPECÍFICO · 10 ITENS</div></div>
       <div class="disc-right"><span class="tag ty">MÉDIO PESO</span></div>
     </div>
-    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER 2 TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
-    <div class="acc-body">
-      <ul class="topico-list">
-        <li>Inquérito policial <span class="topico-sub">▸ Características, prazo, indiciamento, relatório</span></li>
-        <li>Ação penal <span class="topico-sub">▸ Pública incondicionada/condicionada · Privada · Princípios</span></li>
-      </ul>
-    </div>
+    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
+    <div class="acc-body"><ul class="topico-list">
+      <li>Inquérito policial<span class="topico-sub">▸ Características, prazo, indiciamento, relatório</span></li>
+      <li>Ação penal<span class="topico-sub">▸ Pública incondicionada/condicionada · Privada · Princípios</span></li>
+    </ul></div>
   </div>
-
-  <!-- DIR PENAL MILITAR -->
   <div class="disc-row">
-    <div class="disc-top">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div><div class="disc-name">Noções de Dir. Penal Militar</div><div class="disc-meta">ESPECÍFICO · 10 ITENS</div></div>
       <div class="disc-right"><span class="tag ty">MÉDIO PESO</span></div>
     </div>
-    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER 13 TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
-    <div class="acc-body">
-      <ul class="topico-list">
-        <li>Aplicação da lei penal militar</li>
-        <li>Crime (conceito, elementos)</li>
-        <li>Imputabilidade penal</li>
-        <li>Concurso de agentes</li>
-        <li>Penas: principais, acessórias e aplicação da pena</li>
-        <li>Efeitos da condenação</li>
-        <li>Medidas de segurança</li>
-        <li>Ação penal (militar)</li>
-        <li>Extinção da punibilidade</li>
-        <li>Crimes militares em tempo de paz</li>
-        <li>Crimes propriamente militares <span class="topico-sub">▸ Deserção, insubordinação, abandono de posto</span></li>
-        <li>Crimes impropriamente militares</li>
-        <li>Crimes militares por extensão</li>
-      </ul>
-    </div>
+    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
+    <div class="acc-body"><ul class="topico-list">
+      <li>Aplicação da lei penal militar</li><li>Crime (conceito, elementos)</li>
+      <li>Imputabilidade penal</li><li>Concurso de agentes</li>
+      <li>Penas: principais, acessórias e aplicação</li><li>Efeitos da condenação</li>
+      <li>Medidas de segurança</li><li>Ação penal (militar)</li>
+      <li>Extinção da punibilidade</li><li>Crimes militares em tempo de paz</li>
+      <li>Crimes propriamente militares</li><li>Crimes impropriamente militares</li>
+      <li>Crimes militares por extensão</li>
+    </ul></div>
   </div>
-
-  <!-- DIR PROC PENAL MILITAR -->
   <div class="disc-row">
-    <div class="disc-top">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div><div class="disc-name">Noções de Dir. Proc. Penal Militar</div><div class="disc-meta">ESPECÍFICO · 10 ITENS</div></div>
       <div class="disc-right"><span class="tag ty">MÉDIO PESO</span></div>
     </div>
-    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER 10 TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
-    <div class="acc-body">
-      <ul class="topico-list">
-        <li>Processo Penal Militar e sua aplicação</li>
-        <li>Polícia judiciária militar</li>
-        <li>Inquérito policial militar</li>
-        <li>Ação penal militar e seu exercício</li>
-        <li>Prisão em flagrante</li>
-        <li>Prisão preventiva</li>
-        <li>Menagem</li>
-        <li>Liberdade provisória · Medidas de segurança provisórias</li>
-        <li>Processos especiais: Deserção de praça e especial · Insubmissão</li>
-        <li>Composição do Conselho Permanente e Especial de Justiça</li>
-      </ul>
-    </div>
+    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
+    <div class="acc-body"><ul class="topico-list">
+      <li>Processo Penal Militar e sua aplicação</li><li>Polícia judiciária militar</li>
+      <li>Inquérito policial militar</li><li>Ação penal militar e seu exercício</li>
+      <li>Prisão em flagrante</li><li>Prisão preventiva</li><li>Menagem</li>
+      <li>Liberdade provisória · Medidas de segurança provisórias</li>
+      <li>Deserção de praça · Insubmissão</li>
+      <li>Composição do Conselho Permanente e Especial de Justiça</li>
+    </ul></div>
   </div>
-
-  <!-- DIREITOS HUMANOS -->
   <div class="disc-row">
-    <div class="disc-top">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div><div class="disc-name">Noções de Direitos Humanos</div><div class="disc-meta">ESPECÍFICO · 10 ITENS</div></div>
       <div class="disc-right"><span class="tag tg">ALTA PRIORIDADE</span></div>
     </div>
-    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER 5 TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
-    <div class="acc-body">
-      <ul class="topico-list">
-        <li>Conceito de Direitos Humanos</li>
-        <li>Evolução histórica</li>
-        <li>Abrangência dos DH</li>
-        <li>Sistema de proteção (ONU e Sistema Interamericano)</li>
-        <li>Convenção Americana sobre DH — Pacto de São José (Decreto 678/1992)</li>
-      </ul>
-    </div>
+    <div class="acc-btn" onclick="acc(this)"><span class="acc-label">VER TÓPICOS DO EDITAL</span><span class="acc-arrow">▸</span></div>
+    <div class="acc-body"><ul class="topico-list">
+      <li>Conceito de Direitos Humanos</li><li>Evolução histórica</li>
+      <li>Abrangência dos DH</li><li>Sistema de proteção (ONU e Sistema Interamericano)</li>
+      <li>Convenção Americana sobre DH — Pacto de São José (Decreto 678/1992)</li>
+    </ul></div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════
-     TRACKER
-══════════════════════════════════════ -->
+<!-- TRACKER -->
 <div id="p-tracker" class="page">
   <div class="st first">DESEMPENHO GERAL</div>
   <div class="sg">
     <div class="sv"><div class="sv-n" id="tr-media" style="color:var(--g)">0%</div><div class="sv-l">média geral</div><div class="sv-s">TODAS AS DISCIPLINAS</div></div>
-    <div class="sv"><div class="sv-n" id="tr-foco" style="color:var(--r)">—</div><div class="sv-l">disciplina mais fraca</div><div class="sv-s">FOCO MÁXIMO AQUI</div></div>
+    <div class="sv"><div class="sv-n" id="tr-foco" style="color:var(--r)">—</div><div class="sv-l">mais fraca</div><div class="sv-s">FOCO MÁXIMO AQUI</div></div>
   </div>
   <div class="chart-wrap">
     <div class="chart-t">% DOMÍNIO POR DISCIPLINA</div>
@@ -644,37 +538,33 @@ select{background:var(--bg4);border:1px solid var(--line2);color:var(--white);bo
   <div id="tr-list"></div>
 </div>
 
-<!-- ══════════════════════════════════════
-     QUESTÕES IA
-══════════════════════════════════════ -->
+<!-- QUESTÕES IA -->
 <div id="p-questoes" class="page">
   <div class="q-cfg">
     <div class="st" style="margin-top:0">GERAR QUESTÕES COM IA</div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Questões geradas no estilo Cebraspe (certo/errado) com gabarito e explicação. Baseadas no edital oficial PMAL 2026.</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Questões no estilo exato Cebraspe — certo/errado com gabarito e explicação. Baseadas no edital oficial PMAL 2026.</div>
     <div class="q-grid" id="qgrid"></div>
-    <div style="display:flex;gap:8px;align-items:center;margin:10px 0 12px;">
-      <span style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:1px">QTDE:</span>
+    <div style="display:flex;gap:9px;align-items:center;margin:12px 0 14px">
+      <span style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px">QUANTIDADE:</span>
       <select id="q-qtd"><option value="3">3 questões</option><option value="5" selected>5 questões</option><option value="10">10 questões</option></select>
     </div>
     <button class="btn btn-g" id="q-btn" onclick="gerarQ()">⚡ GERAR QUESTÕES COM IA</button>
   </div>
   <div class="q-sbar" id="q-sbar" style="display:none">
-    <div class="q-score-item"><div class="q-sn" style="color:var(--g)" id="qs-c">0</div><div class="q-sl">CERTOS</div></div>
+    <div><div class="q-sn" style="color:var(--g)" id="qs-c">0</div><div class="q-sl">CERTOS</div></div>
     <div class="qdiv"></div>
-    <div class="q-score-item"><div class="q-sn" style="color:var(--r)" id="qs-e">0</div><div class="q-sl">ERRADOS</div></div>
+    <div><div class="q-sn" style="color:var(--r)" id="qs-e">0</div><div class="q-sl">ERRADOS</div></div>
     <div class="qdiv"></div>
-    <div class="q-score-item"><div class="q-sn" style="color:var(--muted)" id="qs-b">0</div><div class="q-sl">BRANCOS</div></div>
+    <div><div class="q-sn" style="color:var(--muted)" id="qs-b">0</div><div class="q-sl">BRANCOS</div></div>
     <div class="qdiv"></div>
-    <div class="q-score-item"><div class="q-sn" id="qs-p">0</div><div class="q-sl">PONTOS</div></div>
+    <div><div class="q-sn" id="qs-p">0</div><div class="q-sl">PONTOS</div></div>
     <button class="btn btn-o btn-sm" style="margin-left:auto" onclick="resetQ()">NOVA RODADA</button>
   </div>
   <div id="q-load" class="q-load" style="display:none"><span class="spin">⚙</span><br>Gerando questões estilo Cebraspe...</div>
   <div id="q-list"></div>
 </div>
 
-<!-- ══════════════════════════════════════
-     SIMULADOR
-══════════════════════════════════════ -->
+<!-- SIMULADOR -->
 <div id="p-simulador" class="page">
   <div class="st first">CALCULADORA CEBRASPE</div>
   <div class="warn">Fórmula real: <strong>Pontuação = Certos − Errados</strong>. Brancos não movem. Calcule antes de decidir se responde.</div>
@@ -692,26 +582,24 @@ select{background:var(--bg4);border:1px solid var(--line2);color:var(--white);bo
       <div class="sim-d"><div class="sim-d-n" style="color:var(--b)" id="sim-rp">0</div><div class="sim-d-l">Respondidas</div></div>
     </div>
   </div>
-  <div class="st">DECISÃO: RESPONDER OU DEIXAR EM BRANCO?</div>
+  <div class="st">RESPONDER OU DEIXAR EM BRANCO?</div>
   <div class="card">
-    <div style="font-size:12px;color:var(--text);margin-bottom:10px;">Qual sua % de certeza na questão?</div>
-    <input type="range" min="0" max="100" value="50" id="cert" oninput="calcDec()" style="width:100%;accent-color:var(--g);margin-bottom:6px;">
-    <div style="text-align:center;font-family:var(--mono);font-size:16px;color:var(--g);margin-bottom:10px" id="cert-v">50%</div>
-    <div id="dec-r" style="text-align:center;padding:11px;background:var(--bg3);border-radius:7px;font-family:var(--head);font-size:15px;font-weight:700;color:var(--y)">Mova o slider</div>
+    <div style="font-size:14px;color:var(--text);margin-bottom:12px">Qual sua % de certeza na questão?</div>
+    <input type="range" min="0" max="100" value="50" id="cert" oninput="calcDec()" style="width:100%;accent-color:var(--g);margin-bottom:8px">
+    <div style="text-align:center;font-family:var(--mono);font-size:18px;color:var(--g);margin-bottom:12px" id="cert-v">50%</div>
+    <div id="dec-r" style="text-align:center;padding:13px;background:var(--bg3);border-radius:8px;font-family:var(--head);font-size:17px;font-weight:700;color:var(--y)">Mova o slider</div>
   </div>
   <div class="st">CORTE HISTÓRICO ESTIMADO</div>
   <div class="card">
     <div class="corte-row"><div class="corte-n">Média aprovados PMAL 2021</div><div class="corte-v" style="color:var(--g)">~80–90 pts</div></div>
-    <div class="corte-row"><div class="corte-n">Corte eliminação estimado</div><div class="corte-v" style="color:var(--y)">~60 pts</div></div>
+    <div class="corte-row"><div class="corte-n">Corte de eliminação estimado</div><div class="corte-v" style="color:var(--y)">~60 pts</div></div>
     <div class="corte-row"><div class="corte-n">Pontuação "segura" (top 1.000)</div><div class="corte-v" style="color:var(--b)">85+ pts</div></div>
     <div class="corte-row"><div class="corte-n">Redação — mínimo eliminatório</div><div class="corte-v" style="color:var(--r)">15/30 pts</div></div>
     <div class="corte-row"><div class="corte-n">Itens respondidos (estratégia ideal)</div><div class="corte-v">80–100</div></div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════
-     FLASHCARDS
-══════════════════════════════════════ -->
+<!-- FLASHCARDS -->
 <div id="p-flashcards" class="page">
   <div class="st first">FILTRO POR DISCIPLINA</div>
   <div class="fc-filter" id="fc-filter"></div>
@@ -723,15 +611,15 @@ select{background:var(--bg4);border:1px solid var(--line2);color:var(--white);bo
   </div>
   <div class="fc-wrap">
     <div class="fc-card" id="fc-card" onclick="fcFlip()">
-      <div class="fc-front" id="fc-front">
+      <div class="fc-front">
         <div class="fc-cat" id="fc-cat-f">—</div>
-        <div class="fc-q" id="fc-q">Carregando flashcard...</div>
-        <div class="fc-hint">toque para resposta →</div>
+        <div class="fc-q" id="fc-q">Carregando...</div>
+        <div class="fc-hint">toque para ver a resposta →</div>
       </div>
-      <div class="fc-back" id="fc-back">
+      <div class="fc-back">
         <div class="fc-cat" id="fc-cat-b">RESPOSTA</div>
         <div class="fc-a" id="fc-a">—</div>
-        <div class="fc-hint">← voltar</div>
+        <div class="fc-hint">← toque para voltar</div>
       </div>
     </div>
   </div>
@@ -739,15 +627,13 @@ select{background:var(--bg4);border:1px solid var(--line2);color:var(--white);bo
     <button class="fc-rb nao" onclick="fcRate(0)">✗ Não sei — revisar</button>
     <button class="fc-rb sei" onclick="fcRate(1)">✓ Sei!</button>
   </div>
-  <div class="sg" style="margin-top:10px">
+  <div class="sg" style="margin-top:12px">
     <div class="sv"><div class="sv-n" id="fc-sei">0</div><div class="sv-l">dominados</div></div>
     <div class="sv"><div class="sv-n" style="color:var(--r)" id="fc-nao">0</div><div class="sv-l">para revisar</div></div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════
-     REDAÇÃO
-══════════════════════════════════════ -->
+<!-- REDAÇÃO -->
 <div id="p-redacao" class="page">
   <div class="st first">MÓDULO DE REDAÇÃO DISSERTATIVA</div>
   <div class="red-tema">
@@ -766,124 +652,395 @@ select{background:var(--bg4);border:1px solid var(--line2);color:var(--white);bo
     <div class="red-mv"><div class="red-mn" id="r-nota" style="color:var(--muted)">—/30</div><div class="red-ml">ÚLTIMA NOTA</div></div>
   </div>
   <div class="pb"><div class="pb-f" id="r-pb" style="width:0%"></div></div>
-  <div class="pb-row"><span id="r-pb-t">0 / 30 linhas</span><span style="color:var(--y)">Meta: 28–30</span></div>
+  <div class="pb-row"><span id="r-pb-t">0 / 30 linhas</span><span style="color:var(--y)">Meta: 28–30 linhas</span></div>
   <textarea class="red-area" id="r-area" placeholder="Escreva sua redação aqui..." oninput="updRed()"></textarea>
-  <div style="display:flex;gap:7px;margin-top:9px;">
+  <div style="display:flex;gap:9px;margin-top:11px">
     <button class="btn btn-g" id="r-btn" onclick="analisarRed()">⚡ ANALISAR COM IA</button>
-    <button class="btn btn-o btn-sm" onclick="novoTema()" style="width:auto;padding:0 14px">Novo tema</button>
+    <button class="btn btn-o btn-sm" onclick="novoTema()" style="width:auto;padding:0 16px">Novo tema</button>
   </div>
   <div class="red-fb" id="r-fb"></div>
 </div>
 
-<!-- ══════════════════════════════════════
-     CRONOGRAMA
-══════════════════════════════════════ -->
+<!-- CRONOGRAMA AUTOMÁTICO -->
 <div id="p-crono" class="page">
-  <div class="st first">FASES DE ESTUDO · 10 SEMANAS</div>
-  <div class="crono-tabs">
-    <button class="ctab on" onclick="cronoTab('c1',this)">FASE 1<br><small>SEM 1–2</small></button>
-    <button class="ctab" onclick="cronoTab('c2',this)">FASE 2<br><small>SEM 3–4</small></button>
-    <button class="ctab" onclick="cronoTab('c3',this)">FASE 3<br><small>SEM 5–6</small></button>
-    <button class="ctab" onclick="cronoTab('c4',this)">FASE 4<br><small>SEM 7–8</small></button>
-    <button class="ctab" onclick="cronoTab('c5',this)">FINAL<br><small>SEM 9–10</small></button>
-  </div>
+  <div class="st first">HOJE</div>
+  <div class="crono-hoje" id="crono-hoje"></div>
 
-  <div id="crono-c1" class="cc on">
-    <div class="ok"><strong>FASE 1 — BASE SÓLIDA</strong> · Semanas 1 e 2 · 6h/dia = 84h<br>LP, Constituição e Legislação PMAL são a prioridade. Maior custo-benefício por hora.</div>
-    <div class="dia-hdr"><div class="ddot"></div>SEGUNDA</div>
-    <div class="slot s-lp"><div class="sl-t">08:00–10:00</div><div><div class="sl-n">Língua Portuguesa</div><div class="sl-d">Interpretação de texto · 20 questões Cebraspe</div></div></div>
-    <div class="slot s-dir"><div class="sl-t">10:30–12:30</div><div><div class="sl-n">Dir. Constitucional</div><div class="sl-d">Art. 5º CF/88 — ler e anotar todos os incisos</div></div></div>
-    <div class="slot s-leg"><div class="sl-t">14:00–16:00</div><div><div class="sl-n">Legislação PMAL</div><div class="sl-d">Estatuto Lei 5.346/1992 — deveres e direitos</div></div></div>
-    <div class="dia-hdr"><div class="ddot"></div>TERÇA</div>
-    <div class="slot s-mat"><div class="sl-t">08:00–10:00</div><div><div class="sl-n">Matemática</div><div class="sl-d">Conjuntos numéricos · frações · decimais</div></div></div>
-    <div class="slot s-dh"><div class="sl-t">10:30–12:30</div><div><div class="sl-n">Direitos Humanos</div><div class="sl-d">DUDH 1948 · Pacto de São José (Decreto 678/1992)</div></div></div>
-    <div class="slot s-al"><div class="sl-t">14:00–16:00</div><div><div class="sl-n">Conhec. Alagoas</div><div class="sl-d">Quilombo dos Palmares · Formação histórica</div></div></div>
-    <div class="dia-hdr"><div class="ddot"></div>QUARTA</div>
-    <div class="slot s-lp"><div class="sl-t">08:00–10:00</div><div><div class="sl-n">Língua Portuguesa</div><div class="sl-d">Morfologia · coesão textual · questões</div></div></div>
-    <div class="slot s-leg"><div class="sl-t">10:30–12:30</div><div><div class="sl-n">Legislação PMAL</div><div class="sl-d">Dec. 37.042/1996 — Reg. Disciplinar · infrações</div></div></div>
-    <div class="slot s-rev"><div class="sl-t">14:00–16:00</div><div><div class="sl-n">Revisão + 50 Questões</div><div class="sl-d">Certo/errado · todo conteúdo da semana</div></div></div>
-    <div class="dia-hdr"><div class="ddot"></div>QUINTA</div>
-    <div class="slot s-dir"><div class="sl-t">08:00–10:00</div><div><div class="sl-n">Dir. Administrativo</div><div class="sl-d">Princípios LIMPE · atos administrativos</div></div></div>
-    <div class="slot s-mat"><div class="sl-t">10:30–12:30</div><div><div class="sl-n">Matemática</div><div class="sl-d">Porcentagem · razão e proporção · regra de 3</div></div></div>
-    <div class="slot s-info"><div class="sl-t">14:00–16:00</div><div><div class="sl-n">Informática</div><div class="sl-d">Windows 10/11 · Microsoft Office · segurança</div></div></div>
-    <div class="dia-hdr"><div class="ddot"></div>SEXTA</div>
-    <div class="slot s-leg"><div class="sl-t">08:00–10:00</div><div><div class="sl-n">Legislação PMAL</div><div class="sl-d">Lei 14.751/2023 (Lei Orgânica PM) · hierarquia</div></div></div>
-    <div class="slot s-leg"><div class="sl-t">10:30–12:30</div><div><div class="sl-n">Legislação Específica</div><div class="sl-d">Lei Maria da Penha (11.340/2006) · Lei de Drogas (11.343/2006)</div></div></div>
-    <div class="slot s-red"><div class="sl-t">14:00–16:00</div><div><div class="sl-n">Redação Dissertativa</div><div class="sl-d">1 texto completo · 28–30 linhas · tema de segurança pública</div></div></div>
-    <div class="dia-hdr"><div class="ddot"></div>SÁBADO</div>
-    <div class="slot s-sim"><div class="sl-t">08:00–11:00</div><div><div class="sl-n">Simulado da Semana</div><div class="sl-d">60 questões certo/errado · cronometrado</div></div></div>
-    <div class="slot s-al"><div class="sl-t">14:00–15:00</div><div><div class="sl-n">Atualidades</div><div class="sl-d">Leitura ativa: G1, Agência Senado, jornais locais</div></div></div>
-    <div class="dia-hdr"><div class="ddot" style="background:var(--muted)"></div>DOMINGO</div>
-    <div class="slot s-desc"><div class="sl-t">—</div><div><div class="sl-n">Descanso ativo</div><div class="sl-d">Flashcards leves (máx 30min) · exercício físico</div></div></div>
-  </div>
-
-  <div id="crono-c2" class="cc">
-    <div class="ok"><strong>FASE 2 — APROFUNDAMENTO</strong> · Semanas 3 e 4<br>Acrescenta Direito Processual Penal, Dir. Penal Militar e Ciências. Primeiro simulado completo de 120 questões.</div>
-    <div class="card">
-      <ul class="topico-list">
-        <li>Acrescente <strong>Dir. Proc. Penal</strong> — inquérito policial e ação penal (2 tópicos do edital)</li>
-        <li>Acrescente <strong>Dir. Penal Militar</strong> — crimes militares em tempo de paz, propriamente e impropriamente militares</li>
-        <li>Acrescente <strong>Dir. Proc. Penal Militar</strong> — IPM, prisão flagrante, preventiva, menagem</li>
-        <li>Aprofunde <strong>Legislação PMAL</strong> — crimes hediondos, tortura, ECA, abuso de autoridade</li>
-        <li>Aprofunde <strong>Dir. Constitucional</strong> — art. 136–144 (defesa do Estado, segurança pública)</li>
-      </ul>
-      <div class="ok" style="margin-top:10px"><strong>Meta da Fase 2:</strong> Simulado completo de 120 questões ao fim da Semana 4. Identifique as 3 matérias com maior taxa de erro.</div>
-    </div>
-  </div>
-
-  <div id="crono-c3" class="cc">
-    <div class="ok"><strong>FASE 3 — QUESTÕES INTENSIVAS</strong> · Semanas 5 e 6<br>70% do tempo em resolução de questões. 30% em revisão de erros. Mínimo 500 questões/semana.</div>
-    <div class="card">
-      <ul class="topico-list">
-        <li>08:00–10:00 → <strong>Questões por disciplina</strong> (QConcursos filtro Cebraspe)</li>
-        <li>10:30–12:30 → <strong>Revisão analítica dos erros</strong> — categorize o tipo de erro</li>
-        <li>14:00–16:00 → <strong>Bloco misto de 30 questões</strong> no tempo (média 2min/questão)</li>
-        <li>Sábado → <strong>Simulado completo 120q</strong> + análise por disciplina</li>
-        <li>Sexta → <strong>1 redação completa</strong> · tema de atualidades · analisar com IA</li>
-      </ul>
-    </div>
-  </div>
-
-  <div id="crono-c4" class="cc">
-    <div class="warn"><strong>FASE 4 — REVISÃO CIRÚRGICA</strong> · Semanas 7 e 8<br>Trabalhe SOMENTE nas matérias com déficit. 2 simulados por semana.</div>
-    <div class="card">
-      <ul class="topico-list">
-        <li>Disciplinas com &gt;50% erro → prioridade máxima, volte ao básico</li>
-        <li>Releitura integral da <strong>Lei 5.346/1992</strong> (Estatuto PMAL) e Dec. 37.042/1996</li>
-        <li>Todos os incisos do <strong>art. 5º CF/88</strong> — flashcard por inciso</li>
-        <li>Leis específicas: Maria da Penha, Drogas, ECA, Abuso de Autoridade — pontos quentes</li>
-        <li>2 simulados completos (120q cada) com análise de tempo e por disciplina</li>
-        <li>2 redações dissertativas com análise de IA</li>
-      </ul>
-    </div>
-  </div>
-
-  <div id="crono-c5" class="cc">
-    <div class="alert"><strong>FASE FINAL — ÚLTIMAS 2 SEMANAS</strong><br>REGRA ABSOLUTA: nenhum conteúdo novo. Só consolide o que já aprendeu.</div>
-    <div class="card">
-      <ul class="topico-list">
-        <li>Revisão de fichamentos, mapas mentais e flashcards todos os dias</li>
-        <li>1 simulado de 120q por dia · últimos 3 dias: meio simulado (60q)</li>
-        <li>1 redação final de treino · leitura de notícias diárias para tema</li>
-        <li>Semana da prova: <strong>8h de sono mínimo</strong> · alimentação leve · sem novidades</li>
-        <li>Dia anterior: revisão de 1h apenas nos pontos mais fracos + descanso total</li>
-        <li><strong>Dia da prova:</strong> chegue 1h antes · leia o enunciado completo antes de marcar · deixe os difíceis para o fim · 40min para a redação</li>
-      </ul>
-    </div>
-  </div>
+  <div class="st">NAVEGAR POR SEMANA</div>
+  <div class="crono-nav" id="crono-nav"></div>
+  <div id="crono-semana"></div>
 </div>
 
-<!-- ═══════ SCRIPTS ═══════ -->
 <script>
+// ══ DADOS DO EDITAL: 70 dias distribuídos ══
+// Cada semana tem 6 dias de estudo (dom = descanso)
+// Estrutura: [semana][dia] = array de slots {time, disc, cls, topico, lei}
+
+const PROVA = new Date('2026-07-19T14:00:00-03:00');
+
+// Calcula semana atual (1-10) baseado em hoje
+function getSemanaAtual() {
+  const hoje = new Date();
+  const diff = Math.floor((PROVA - hoje) / 86400000);
+  const diasRestantes = Math.max(0, diff);
+  const semana = Math.max(1, Math.min(10, 11 - Math.ceil(diasRestantes / 7)));
+  return semana;
+}
+
+function getDiaAtual() {
+  return new Date().getDay(); // 0=dom,1=seg,...,6=sab
+}
+
+// ══ PLANO COMPLETO: 10 SEMANAS, TÓPICO A TÓPICO ══
+const PLANO = {
+  1: {
+    fase: 'FASE 1 — BASE SÓLIDA',
+    dias: {
+      1: [ // SEG
+        {time:'08:00–10:00',disc:'Língua Portuguesa',cls:'s-lp',topico:'Interpretação de texto — compreensão e inferência',lei:'20 questões Cebraspe após teoria'},
+        {time:'10:30–12:30',disc:'Dir. Constitucional',cls:'s-dir',topico:'Art. 5º CF/88 — incisos I ao XX (direitos e garantias)',lei:'Leitura direta do texto constitucional'},
+        {time:'14:00–16:00',disc:'Legislação PMAL',cls:'s-leg',topico:'Lei Est. 5.346/1992 — Títulos I e II (deveres e direitos do PM)',lei:'Estatuto dos Policiais Militares de Alagoas'},
+      ],
+      2: [ // TER
+        {time:'08:00–10:00',disc:'Matemática',cls:'s-mat',topico:'Conjunto numérico — inteiros, fracionários e decimais',lei:'Operações fundamentais e propriedades'},
+        {time:'10:30–12:30',disc:'Direitos Humanos',cls:'s-dh',topico:'Conceito e evolução histórica dos Direitos Humanos',lei:'DUDH 1948 — principais artigos'},
+        {time:'14:00–16:00',disc:'Conhec. Alagoas',cls:'s-al',topico:'Quilombo dos Palmares — formação, resistência e Zumbi',lei:'Contexto colonial e Serra da Barriga'},
+      ],
+      3: [ // QUA
+        {time:'08:00–10:00',disc:'Língua Portuguesa',cls:'s-lp',topico:'Tipos e gêneros textuais — dissertativo, narrativo, descritivo',lei:'15 questões de interpretação Cebraspe'},
+        {time:'10:30–12:30',disc:'Legislação PMAL',cls:'s-leg',topico:'Dec. Est. 37.042/1996 — Regulamento Disciplinar da PMAL',lei:'Infrações disciplinares e penalidades'},
+        {time:'14:00–16:00',disc:'Revisão',cls:'s-rev',topico:'50 questões certo/errado — todo conteúdo da semana',lei:'Cronometrado: 2min por questão'},
+      ],
+      4: [ // QUI
+        {time:'08:00–10:00',disc:'Dir. Administrativo',cls:'s-adm',topico:'Princípios da Adm. Pública — LIMPE (Art. 37 CF/88)',lei:'Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência'},
+        {time:'10:30–12:30',disc:'Matemática',cls:'s-mat',topico:'Proporções, divisão proporcional e regra de três simples',lei:'Exercícios com gabarito'},
+        {time:'14:00–16:00',disc:'Informática',cls:'s-info',topico:'Sistema operacional Windows 10/11 — interface e gerenciamento',lei:'Arquivos, pastas, atalhos e configurações'},
+      ],
+      5: [ // SEX
+        {time:'08:00–10:00',disc:'Legislação PMAL',cls:'s-leg',topico:'Lei 14.751/2023 — Lei Orgânica da Polícia Militar',lei:'Estrutura, atribuições e hierarquia da PM'},
+        {time:'10:30–12:30',disc:'Dir. Constitucional',cls:'s-dir',topico:'Art. 5º CF/88 — incisos XXI ao L (habeas corpus, MS, HD)',lei:'Remédios constitucionais: HC, MS, MI, HD, AP'},
+        {time:'14:00–16:00',disc:'Redação',cls:'s-red',topico:'1 redação completa — Segurança pública e comunidade',lei:'28–30 linhas · estrutura: intro/2 desenv/conclusão com proposta'},
+      ],
+      6: [ // SAB
+        {time:'08:00–11:00',disc:'Simulado da Semana',cls:'s-sim',topico:'60 questões mistas certo/errado — todo conteúdo S1',lei:'Cronometrado · analisar erros após'},
+        {time:'14:00–15:00',disc:'Atualidades',cls:'s-al',topico:'Leitura ativa de notícias — segurança pública, política, AL',lei:'G1, Agência Senado, jornais locais'},
+      ],
+    }
+  },
+  2: {
+    fase: 'FASE 1 — BASE SÓLIDA',
+    dias: {
+      1: [
+        {time:'08:00–10:00',disc:'Língua Portuguesa',cls:'s-lp',topico:'Ortografia oficial — acentuação gráfica e uso do hífen',lei:'20 questões Cebraspe'},
+        {time:'10:30–12:30',disc:'Dir. Constitucional',cls:'s-dir',topico:'Art. 5º CF/88 — incisos LI ao LXXVIII + art. 144 (Segurança Pública)',lei:'Polícia Militar na CF · policiamento ostensivo'},
+        {time:'14:00–16:00',disc:'Legislação PMAL',cls:'s-leg',topico:'Lei Est. 5.346/1992 — Títulos III e IV (prerrogativas e vencimentos)',lei:'Estatuto PMAL — continuação'},
+      ],
+      2: [
+        {time:'08:00–10:00',disc:'Matemática',cls:'s-mat',topico:'Regra de três composta e porcentagem',lei:'Problemas contextualizados · método prático'},
+        {time:'10:30–12:30',disc:'Direitos Humanos',cls:'s-dh',topico:'Sistema de proteção — ONU e Sistema Interamericano de DH',lei:'Comissão e Corte Interamericana de DH'},
+        {time:'14:00–16:00',disc:'Conhec. Alagoas',cls:'s-al',topico:'Formação histórica — colonização portuguesa e economia açucareira',lei:'Emancipação 1817 · elevação à Província 1821'},
+      ],
+      3: [
+        {time:'08:00–10:00',disc:'Língua Portuguesa',cls:'s-lp',topico:'Coesão textual — conectores, referenciação e substituição',lei:'Questões de reescrita Cebraspe'},
+        {time:'10:30–12:30',disc:'Legislação PMAL',cls:'s-leg',topico:'Dec. 37.042/1996 — Reg. Disciplinar: transgressões e punições',lei:'Prisão disciplinar, detenção, advertência'},
+        {time:'14:00–16:00',disc:'Revisão',cls:'s-rev',topico:'50 questões certo/errado — todo conteúdo da semana',lei:'Foco nos erros da semana anterior'},
+      ],
+      4: [
+        {time:'08:00–10:00',disc:'Dir. Administrativo',cls:'s-adm',topico:'Atos administrativos — conceito, elementos e atributos',lei:'Presunção de legitimidade, imperatividade, autoexecutoriedade'},
+        {time:'10:30–12:30',disc:'Matemática',cls:'s-mat',topico:'Juros simples — fórmula J=Cit e montante M=C(1+it)',lei:'Exercícios de capitalização e desconto simples'},
+        {time:'14:00–16:00',disc:'Informática',cls:'s-info',topico:'Microsoft Office — Word, Excel e PowerPoint (funções principais)',lei:'Formatação, fórmulas básicas, apresentações'},
+      ],
+      5: [
+        {time:'08:00–10:00',disc:'Legislação PMAL',cls:'s-leg',topico:'Lei 11.340/2006 — Lei Maria da Penha',lei:'Formas de violência, medidas protetivas, procedimento'},
+        {time:'10:30–12:30',disc:'Legislação PMAL',cls:'s-leg',topico:'Lei 11.343/2006 — Lei de Drogas',lei:'Tráfico, uso, porte, penas e competência'},
+        {time:'14:00–16:00',disc:'Redação',cls:'s-red',topico:'1 redação — O papel das redes sociais na segurança pública',lei:'28–30 linhas · analisar com a IA após escrever'},
+      ],
+      6: [
+        {time:'08:00–11:00',disc:'Simulado',cls:'s-sim',topico:'60 questões mistas — S1+S2',lei:'Cronometrado · comparar com simulado anterior'},
+        {time:'14:00–15:00',disc:'Atualidades',cls:'s-al',topico:'Revisão de notícias da semana — segurança, saúde, política',lei:''},
+      ],
+    }
+  },
+  3: {
+    fase: 'FASE 2 — APROFUNDAMENTO',
+    dias: {
+      1: [
+        {time:'08:00–10:00',disc:'Dir. Processual Penal',cls:'s-pp',topico:'Inquérito policial — conceito, características e natureza jurídica',lei:'Inquisitorial · sigiloso · dispensável · indisponível'},
+        {time:'10:30–12:30',disc:'Dir. Constitucional',cls:'s-dir',topico:'Estrutura do Estado — federalismo, União, Estados e Municípios',lei:'Arts. 1º ao 4º e 18 ao 43 CF/88'},
+        {time:'14:00–16:00',disc:'Legislação PMAL',cls:'s-leg',topico:'Lei 8.069/1990 — ECA (Estatuto da Criança e do Adolescente)',lei:'Criança x adolescente · ato infracional · medidas socioeducativas'},
+      ],
+      2: [
+        {time:'08:00–10:00',disc:'Matemática',cls:'s-mat',topico:'Juros compostos — M=C(1+i)^n e comparação com juros simples',lei:'Capitalização, descontos e aplicações'},
+        {time:'10:30–12:30',disc:'Dir. Penal Militar',cls:'s-pm',topico:'Aplicação da lei penal militar — crimes em tempo de paz',lei:'Crimes propriamente militares vs. impropriamente militares'},
+        {time:'14:00–16:00',disc:'Conhec. Alagoas',cls:'s-al',topico:'Aspectos geográficos — litoral, Zona da Mata, Agreste, Sertão',lei:'Rio São Francisco · municípios · capital Maceió'},
+      ],
+      3: [
+        {time:'08:00–10:00',disc:'Língua Portuguesa',cls:'s-lp',topico:'Morfologia — classes de palavras (substantivo, adjetivo, verbo)',lei:'15 questões focadas em morfologia Cebraspe'},
+        {time:'10:30–12:30',disc:'Legislação PMAL',cls:'s-leg',topico:'Lei 13.869/2019 — Abuso de autoridade',lei:'Dolo específico, sujeito ativo, penas e condutas tipificadas'},
+        {time:'14:00–16:00',disc:'Revisão',cls:'s-rev',topico:'50 questões — foco em Dir. Processual Penal e Dir. Penal Militar',lei:'Análise de erros'},
+      ],
+      4: [
+        {time:'08:00–10:00',disc:'Dir. Administrativo',cls:'s-adm',topico:'Poderes da Adm. Pública — vinculado, discricionário, hierárquico, disciplinar',lei:'Poder de polícia e limites'},
+        {time:'10:30–12:30',disc:'Matemática',cls:'s-mat',topico:'Taxas equivalentes e proporcionais — fórmulas e aplicações',lei:'(1+i_mensal)^12 = (1+i_anual)'},
+        {time:'14:00–16:00',disc:'Informática',cls:'s-info',topico:'Redes de computadores — conceitos, Internet e intranet',lei:'TCP/IP, HTTP, HTTPS, DNS, IP'},
+      ],
+      5: [
+        {time:'08:00–10:00',disc:'Legislação PMAL',cls:'s-leg',topico:'Lei 8.072/1990 — Crimes hediondos',lei:'Rol taxativo, inafiançabilidade, cumprimento integral'},
+        {time:'10:30–12:30',disc:'Dir. Processual Penal',cls:'s-pp',topico:'Ação penal — pública incondicionada, condicionada e privada',lei:'Princípios da ação penal · titularidade · condições'},
+        {time:'14:00–16:00',disc:'Redação',cls:'s-red',topico:'1 redação — Violência urbana: causas e prevenção',lei:'28–30 linhas · proposta de intervenção obrigatória'},
+      ],
+      6: [
+        {time:'08:00–11:00',disc:'Simulado',cls:'s-sim',topico:'80 questões — P1+P2 (básico + específico)',lei:'Cronometrado · análise por disciplina'},
+        {time:'14:00–15:00',disc:'Atualidades',cls:'s-al',topico:'Análise de temas recorrentes de redação',lei:''},
+      ],
+    }
+  },
+  4: {
+    fase: 'FASE 2 — APROFUNDAMENTO',
+    dias: {
+      1: [
+        {time:'08:00–10:00',disc:'Dir. Proc. Penal Militar',cls:'s-pm',topico:'Processo Penal Militar — polícia judiciária militar e IPM',lei:'Inquérito Policial Militar vs. Inquérito Policial comum'},
+        {time:'10:30–12:30',disc:'Legislação PMAL',cls:'s-leg',topico:'Lei 9.455/1997 — Crimes de tortura',lei:'Sujeito ativo, modalidades, qualificadoras e omissão'},
+        {time:'14:00–16:00',disc:'Dir. Administrativo',cls:'s-adm',topico:'Serviço público — conceito, princípios e formas de prestação',lei:'Concessão, permissão, autorização'},
+      ],
+      2: [
+        {time:'08:00–10:00',disc:'Matemática',cls:'s-mat',topico:'Taxas nominal, efetiva, real e aparente',lei:'Diferenciação e conversão entre taxas'},
+        {time:'10:30–12:30',disc:'Direitos Humanos',cls:'s-dh',topico:'Convenção Americana sobre DH — Pacto de São José',lei:'Decreto 678/1992 · direitos civis e políticos'},
+        {time:'14:00–16:00',disc:'Conhec. Alagoas',cls:'s-al',topico:'Economia estadual — agroindústria, turismo e serviços',lei:'Polo cloroquímico · turismo em Maceió'},
+      ],
+      3: [
+        {time:'08:00–10:00',disc:'Língua Portuguesa',cls:'s-lp',topico:'Concordância verbal e nominal — regras e exceções',lei:'Casos especiais: sujeito coletivo, posposto, composto'},
+        {time:'10:30–12:30',disc:'Legislação PMAL',cls:'s-leg',topico:'Lei 9.605/1998 — Crimes contra o meio ambiente',lei:'Crimes e infrações · responsabilidade penal da PJ'},
+        {time:'14:00–16:00',disc:'Revisão',cls:'s-rev',topico:'SIMULADO COMPLETO — 120 questões P1+P2',lei:'4h30 simuladas · cronometrado · análise total'},
+      ],
+      4: [
+        {time:'08:00–10:00',disc:'Dir. Penal Militar',cls:'s-pm',topico:'Crimes militares — deserção, abandono de posto, insubordinação',lei:'Elementos, prazos e consequências'},
+        {time:'10:30–12:30',disc:'Dir. Administrativo',cls:'s-adm',topico:'Contratos administrativos — licitação e modalidades',lei:'Lei 14.133/2021 (nova lei de licitações)'},
+        {time:'14:00–16:00',disc:'Informática',cls:'s-info',topico:'Segurança da informação — vírus, worms, trojans, ransomware',lei:'Phishing, engenharia social, backup e antivírus'},
+      ],
+      5: [
+        {time:'08:00–10:00',disc:'Legislação PMAL',cls:'s-leg',topico:'Lei 7.960/1989 — Prisão temporária',lei:'Prazo (5/30 dias), cabimento, espécies de crimes'},
+        {time:'10:30–12:30',disc:'Legislação PMAL',cls:'s-leg',topico:'Lei 9.503/1997 — CTB: infrações, penalidades e crimes de trânsito',lei:'Embriaguez ao volante · homicídio culposo no trânsito'},
+        {time:'14:00–16:00',disc:'Redação',cls:'s-red',topico:'1 redação — Direitos humanos e a atuação da polícia',lei:'28–30 linhas · equilibrio entre segurança e direitos'},
+      ],
+      6: [
+        {time:'08:00–11:00',disc:'Simulado',cls:'s-sim',topico:'120 questões — SIMULADO COMPLETO (1º simulado total)',lei:'Análise por disciplina · compare com corte histórico'},
+        {time:'14:00–15:30',disc:'Atualidades',cls:'s-al',topico:'Estudo de tema para redação + resumo semanal',lei:''},
+      ],
+    }
+  },
+  5: {
+    fase: 'FASE 3 — QUESTÕES INTENSIVAS',
+    dias: {
+      1: [
+        {time:'08:00–10:00',disc:'Questões — LP',cls:'s-lp',topico:'30 questões Cebraspe — interpretação e morfossintaxe',lei:'Análise de erros após resolução'},
+        {time:'10:30–12:30',disc:'Questões — Legislação',cls:'s-leg',topico:'30 questões — Estatuto PMAL e Reg. Disciplinar',lei:'Foco em deveres, infrações e penalidades'},
+        {time:'14:00–16:00',disc:'Revisão de erros',cls:'s-rev',topico:'Categorizar cada erro: teoria, pegadinha ou distração',lei:'Anotar padrões do Cebraspe'},
+      ],
+      2: [
+        {time:'08:00–10:00',disc:'Questões — Const.',cls:'s-dir',topico:'30 questões — Art. 5º e art. 144 CF/88',lei:'Remédios constitucionais e segurança pública'},
+        {time:'10:30–12:30',disc:'Questões — DH',cls:'s-dh',topico:'30 questões — Direitos Humanos e Pacto de São José',lei:'Gerações, abrangência e sistema de proteção'},
+        {time:'14:00–16:00',disc:'Revisão de erros',cls:'s-rev',topico:'Revisão analítica · releitura dos textos de lei errados',lei:''},
+      ],
+      3: [
+        {time:'08:00–10:00',disc:'Questões — Adm.',cls:'s-adm',topico:'30 questões — Princípios e atos administrativos',lei:'LIMPE · vinculado vs. discricionário'},
+        {time:'10:30–12:30',disc:'Questões — Leis esp.',cls:'s-leg',topico:'30 questões — Maria da Penha, Lei de Drogas, ECA',lei:'Casos práticos e situações concretas'},
+        {time:'14:00–16:00',disc:'Bloco misto',cls:'s-rev',topico:'30 questões mistas — todas as disciplinas · 2min/questão',lei:'Simular condição real de prova'},
+      ],
+      4: [
+        {time:'08:00–10:00',disc:'Questões — Mat.',cls:'s-mat',topico:'30 questões — juros simples, compostos e taxas',lei:'Só resolver e corrigir — sem teoria'},
+        {time:'10:30–12:30',disc:'Questões — Info.',cls:'s-info',topico:'30 questões — Windows, Office, segurança, redes',lei:''},
+        {time:'14:00–16:00',disc:'Revisão de erros',cls:'s-rev',topico:'Revisão de todo conteúdo da semana 5',lei:''},
+      ],
+      5: [
+        {time:'08:00–10:00',disc:'Questões — Penal Mil.',cls:'s-pm',topico:'30 questões — crimes militares e aplicação da lei',lei:'Propriamente, impropriamente e por extensão'},
+        {time:'10:30–12:30',disc:'Questões — Proc. Penal',cls:'s-pp',topico:'30 questões — inquérito e ação penal',lei:'Características · prazos · princípios'},
+        {time:'14:00–16:00',disc:'Redação',cls:'s-red',topico:'1 redação — Tráfico de drogas e segurança no Nordeste',lei:'Analisar com IA · revisar nota'},
+      ],
+      6: [
+        {time:'08:00–11:00',disc:'Simulado',cls:'s-sim',topico:'120 questões — simulado completo',lei:'Registrar pontuação e comparar com semana anterior'},
+        {time:'14:00–15:00',disc:'Atualidades',cls:'s-al',topico:'Notícias e temas de redação',lei:''},
+      ],
+    }
+  },
+  6: {
+    fase: 'FASE 3 — QUESTÕES INTENSIVAS',
+    dias: {
+      1: [
+        {time:'08:00–10:00',disc:'Questões — AL',cls:'s-al',topico:'30 questões — Conhecimentos de Alagoas',lei:'História, geografia, economia e cultura'},
+        {time:'10:30–12:30',disc:'Questões — Leis esp.',cls:'s-leg',topico:'30 questões — Hediondos, tortura, crime organizado, meio ambiente',lei:'Lei 8.072 · 9.455 · 12.850 · 9.605'},
+        {time:'14:00–16:00',disc:'Revisão de erros',cls:'s-rev',topico:'Revisão analítica dos erros',lei:''},
+      ],
+      2: [
+        {time:'08:00–10:00',disc:'Questões — Const.',cls:'s-dir',topico:'30 questões — organização do Estado e defesa das instituições',lei:'Arts. 136–144 CF/88'},
+        {time:'10:30–12:30',disc:'Questões — Proc. Pen. Mil.',cls:'s-pm',topico:'30 questões — IPM, prisões, menagem, deserção',lei:'CPM e CPPM'},
+        {time:'14:00–16:00',disc:'Bloco misto',cls:'s-rev',topico:'30 questões mistas cronometradas',lei:''},
+      ],
+      3: [
+        {time:'08:00–10:00',disc:'Questões — LP',cls:'s-lp',topico:'30 questões — regência, crase e colocação pronominal',lei:'Pontos mais cobrados Cebraspe'},
+        {time:'10:30–12:30',disc:'Questões — Adm.',cls:'s-adm',topico:'30 questões — bens públicos, controle e responsabilidade',lei:'Adm. direta e indireta'},
+        {time:'14:00–16:00',disc:'Revisão de erros',cls:'s-rev',topico:'Revisão geral semana 6',lei:''},
+      ],
+      4: [
+        {time:'08:00–10:00',disc:'Questões — Mat.',cls:'s-mat',topico:'30 questões mistas de matemática — edital completo',lei:'Todos os tópicos'},
+        {time:'10:30–12:30',disc:'Questões — DH',cls:'s-dh',topico:'30 questões — Pacto São José e sistema ONU',lei:''},
+        {time:'14:00–16:00',disc:'Revisão de erros',cls:'s-rev',topico:'Revisão e flashcards',lei:''},
+      ],
+      5: [
+        {time:'08:00–10:00',disc:'Questões — Leis esp.',cls:'s-leg',topico:'30 questões — Desarmamento, prisão temporária, CTB, Juizados',lei:'Lei 10.826 · 7.960 · 9.503 · 9.099'},
+        {time:'10:30–12:30',disc:'Questões — Info.',cls:'s-info',topico:'30 questões — cloud, e-mail, redes sociais e backup',lei:''},
+        {time:'14:00–16:00',disc:'Redação',cls:'s-red',topico:'1 redação — O feminicídio e as falhas do Estado',lei:'Lei Maria da Penha como base argumentativa'},
+      ],
+      6: [
+        {time:'08:00–11:00',disc:'Simulado',cls:'s-sim',topico:'120 questões — simulado completo',lei:'3º simulado total · meta: superar nota anterior'},
+        {time:'14:00–15:00',disc:'Atualidades',cls:'s-al',topico:'Atualidades e temas',lei:''},
+      ],
+    }
+  },
+  7: {
+    fase: 'FASE 4 — REVISÃO CIRÚRGICA',
+    dias: {
+      1: [
+        {time:'08:00–10:00',disc:'Revisão — Legislação PMAL',cls:'s-leg',topico:'Releitura integral da Lei 5.346/1992 (Estatuto PMAL)',lei:'Foco nos artigos mais cobrados: deveres, direitos, punições'},
+        {time:'10:30–12:30',disc:'Revisão — Const.',cls:'s-dir',topico:'Art. 5º CF/88 — todos os incisos com flashcard',lei:'1 flashcard por inciso · testar sem consulta'},
+        {time:'14:00–16:00',disc:'Questões dos pontos fracos',cls:'s-rev',topico:'30 questões das 3 disciplinas com maior % de erro',lei:'Identificadas pelo tracker'},
+      ],
+      2: [
+        {time:'08:00–10:00',disc:'Revisão — Matemática',cls:'s-mat',topico:'Revisão completa — todos os tópicos do edital',lei:'Juros, taxas, proporções, porcentagem'},
+        {time:'10:30–12:30',disc:'Revisão — DH',cls:'s-dh',topico:'Revisão completa de Direitos Humanos',lei:'Convenção Americana · sistema ONU · gerações'},
+        {time:'14:00–16:00',disc:'Questões dos pontos fracos',cls:'s-rev',topico:'30 questões das disciplinas mais fracas',lei:''},
+      ],
+      3: [
+        {time:'08:00–10:00',disc:'Revisão — LP',cls:'s-lp',topico:'Revisão de morfossintaxe — regência, concordância, crase',lei:'Tópicos com maior erro nos simulados'},
+        {time:'10:30–12:30',disc:'Revisão — Leg. Especial',cls:'s-leg',topico:'Releitura da Lei Maria da Penha e Lei de Drogas',lei:'Comparar os dois diplomas legais'},
+        {time:'14:00–16:00',disc:'Revisão',cls:'s-rev',topico:'50 questões mistas — foco em erros recorrentes',lei:''},
+      ],
+      4: [
+        {time:'08:00–10:00',disc:'Revisão — Adm.',cls:'s-adm',topico:'Revisão completa de Dir. Administrativo',lei:'Todos os 10 tópicos do edital'},
+        {time:'10:30–12:30',disc:'Revisão — Penal Mil.',cls:'s-pm',topico:'Revisão Dir. Penal e Proc. Penal Militar',lei:'Crimes militares · IPM · prisões'},
+        {time:'14:00–16:00',disc:'Informática',cls:'s-info',topico:'Revisão completa de informática',lei:'Todos os tópicos do edital'},
+      ],
+      5: [
+        {time:'08:00–10:00',disc:'Revisão — AL',cls:'s-al',topico:'Revisão completa de Conhecimentos de Alagoas',lei:'Palmares, história, geografia, economia, cultura'},
+        {time:'10:30–12:30',disc:'Revisão — Proc. Penal',cls:'s-pp',topico:'Revisão Dir. Processual Penal',lei:'IPP, ação penal, princípios'},
+        {time:'14:00–16:00',disc:'Redação',cls:'s-red',topico:'1 redação — Tecnologia e inovação no combate ao crime',lei:'28–30 linhas · avaliar com IA'},
+      ],
+      6: [
+        {time:'08:00–11:00',disc:'Simulado',cls:'s-sim',topico:'120 questões — 4º simulado completo',lei:'Análise minuciosa por disciplina e por tipo de erro'},
+        {time:'14:00–15:30',disc:'Revisão',cls:'s-rev',topico:'Revisão dos erros do simulado',lei:''},
+      ],
+    }
+  },
+  8: {
+    fase: 'FASE 4 — REVISÃO CIRÚRGICA',
+    dias: {
+      1: [
+        {time:'08:00–10:00',disc:'Revisão — Legislação PMAL',cls:'s-leg',topico:'Releitura do Dec. 37.042/1996 (Regulamento Disciplinar)',lei:'Foco em infrações graves e punições'},
+        {time:'10:30–12:30',disc:'Revisão — Const.',cls:'s-dir',topico:'Defesa do Estado — arts. 136–144 CF/88',lei:'Estado de defesa, sítio, intervenção federal'},
+        {time:'14:00–16:00',disc:'Questões cirúrgicas',cls:'s-rev',topico:'40 questões — apenas disciplinas com % abaixo de 60%',lei:''},
+      ],
+      2: [
+        {time:'08:00–10:00',disc:'Revisão — Leis especiais',cls:'s-leg',topico:'Lei 12.850/2013 — Crime organizado + Lei 7.716/1989 — Racismo',lei:'Organização criminosa · infiltração · delação'},
+        {time:'10:30–12:30',disc:'Revisão — Matemática',cls:'s-mat',topico:'Simulação de 20 questões de matemática cronometrada',lei:'Velocidade e precisão'},
+        {time:'14:00–16:00',disc:'Flashcards gerais',cls:'s-rev',topico:'Revisão com flashcards — todas as disciplinas',lei:'Foco nos "não sei" acumulados'},
+      ],
+      3: [
+        {time:'08:00–10:00',disc:'Revisão — LP',cls:'s-lp',topico:'Reescrita e significação — questões mais difíceis',lei:'20 questões de reescrita Cebraspe'},
+        {time:'10:30–12:30',disc:'Revisão — Leg. especial',cls:'s-leg',topico:'ECA, abuso de autoridade, prisão temporária',lei:'Pontos quentes de cada lei'},
+        {time:'14:00–16:00',disc:'Revisão',cls:'s-rev',topico:'50 questões mistas — foco total',lei:''},
+      ],
+      4: [
+        {time:'08:00–10:00',disc:'Revisão — Adm.',cls:'s-adm',topico:'Responsabilidade do Estado e controle da Adm.',lei:'Responsabilidade objetiva · teoria do risco'},
+        {time:'10:30–12:30',disc:'Revisão — Proc. Pen. Mil.',cls:'s-pm',topico:'Revisão: prisão flagrante, preventiva, menagem e liberdade prov.',lei:'CPPM · comparação com CPP'},
+        {time:'14:00–16:00',disc:'Informática',cls:'s-info',topico:'Questões de segurança da informação — cloud e backup',lei:'Pontos mais cobrados'},
+      ],
+      5: [
+        {time:'08:00–10:00',disc:'Revisão — AL',cls:'s-al',topico:'Cultura e patrimônio alagoano + organização político-adm.',lei:'Municípios, poderes e manifestações culturais'},
+        {time:'10:30–12:30',disc:'Revisão — DH',cls:'s-dh',topico:'Abrangência e evolução dos DH — 20 questões',lei:''},
+        {time:'14:00–16:00',disc:'Redação',cls:'s-red',topico:'1 redação — Desafios da segurança pública em Alagoas',lei:'28–30 linhas · realidade regional · proposta concreta'},
+      ],
+      6: [
+        {time:'08:00–11:00',disc:'Simulado',cls:'s-sim',topico:'120 questões — 5º simulado completo',lei:'Meta: atingir 85+ pontos'},
+        {time:'14:00–15:30',disc:'Revisão',cls:'s-rev',topico:'Análise dos erros · últimas correções de teoria',lei:''},
+      ],
+    }
+  },
+  9: {
+    fase: 'FASE FINAL — CONSOLIDAÇÃO',
+    dias: {
+      1: [
+        {time:'08:00–10:00',disc:'Revisão — Flashcards',cls:'s-rev',topico:'Flashcards completos — todas as disciplinas',lei:'REGRA: nenhum conteúdo novo a partir de agora'},
+        {time:'10:30–12:30',disc:'Questões mistas',cls:'s-rev',topico:'60 questões mistas cronometradas',lei:''},
+        {time:'14:00–16:00',disc:'Revisão — Legislação',cls:'s-leg',topico:'Pontos quentes das 18 leis — artigos mais cobrados',lei:''},
+      ],
+      2: [
+        {time:'08:00–10:00',disc:'Revisão — LP',cls:'s-lp',topico:'Revisão de pontuação e colocação pronominal',lei:'20 questões'},
+        {time:'10:30–12:30',disc:'Revisão — Const.',cls:'s-dir',topico:'Art. 5º — flashcard completo todos os incisos sem consulta',lei:''},
+        {time:'14:00–16:00',disc:'Questões mistas',cls:'s-rev',topico:'60 questões mistas',lei:''},
+      ],
+      3: [
+        {time:'08:00–10:00',disc:'Revisão — Matemática',cls:'s-mat',topico:'20 questões de matemática — velocidade',lei:''},
+        {time:'10:30–12:30',disc:'Revisão — Adm. + DH',cls:'s-adm',topico:'Revisão rápida Dir. Adm. e DH — fichamento',lei:''},
+        {time:'14:00–16:00',disc:'Questões mistas',cls:'s-rev',topico:'60 questões mistas',lei:''},
+      ],
+      4: [
+        {time:'08:00–10:00',disc:'Revisão — Penal Mil.',cls:'s-pm',topico:'Revisão final Dir. Penal e Proc. Penal Militar',lei:''},
+        {time:'10:30–12:30',disc:'Revisão — Proc. Penal',cls:'s-pp',topico:'Revisão final Dir. Processual Penal',lei:''},
+        {time:'14:00–16:00',disc:'Questões mistas',cls:'s-rev',topico:'60 questões mistas cronometradas',lei:''},
+      ],
+      5: [
+        {time:'08:00–10:00',disc:'Revisão — AL + Info.',cls:'s-al',topico:'Revisão final Alagoas e Informática',lei:''},
+        {time:'10:30–12:30',disc:'Flashcards',cls:'s-rev',topico:'Flashcards — revisão dos "não sei" acumulados',lei:''},
+        {time:'14:00–16:00',disc:'Redação',cls:'s-red',topico:'1 redação — tema livre (atualidades)',lei:'Última redação de treino · avaliar com IA'},
+      ],
+      6: [
+        {time:'08:00–11:00',disc:'Simulado',cls:'s-sim',topico:'120 questões — 6º simulado completo',lei:'Condição real de prova · não interromper'},
+        {time:'14:00–15:00',disc:'Revisão',cls:'s-rev',topico:'Revisão rápida dos erros',lei:''},
+      ],
+    }
+  },
+  10: {
+    fase: 'SEMANA DA PROVA — APENAS REVISÃO LEVE',
+    dias: {
+      1: [
+        {time:'08:00–09:30',disc:'Revisão leve',cls:'s-rev',topico:'Flashcards — apenas os "não sei"',lei:'REGRA ABSOLUTA: nenhum conteúdo novo'},
+        {time:'10:00–11:30',disc:'60 questões',cls:'s-sim',topico:'Meio simulado — 60 questões · sem pressão',lei:''},
+        {time:'14:00–15:00',disc:'Revisão',cls:'s-rev',topico:'Leitura dos fichamentos — visão geral',lei:''},
+      ],
+      2: [
+        {time:'08:00–09:30',disc:'Revisão — Legislação',cls:'s-leg',topico:'Artigos mais cobrados das principais leis',lei:'5.346, 37.042, Maria da Penha, Drogas'},
+        {time:'10:00–11:30',disc:'60 questões',cls:'s-sim',topico:'60 questões mistas cronometradas',lei:''},
+        {time:'14:00–15:00',disc:'Descanso mental',cls:'s-desc',topico:'Nenhum estudo depois das 15h',lei:'Prepare os documentos e material para a prova'},
+      ],
+      3: [
+        {time:'08:00–09:30',disc:'Revisão — Art. 5º CF',cls:'s-dir',topico:'Revisão dos incisos mais cobrados',lei:''},
+        {time:'10:00–11:00',disc:'Flashcards',cls:'s-rev',topico:'Revisão rápida final — apenas pontos-chave',lei:''},
+        {time:'Tarde',disc:'Descanso total',cls:'s-desc',topico:'PARE DE ESTUDAR. Durma 8h.',lei:'Confie no seu preparo'},
+      ],
+      4: [
+        {time:'DIA DA PROVA',disc:'19 DE JULHO DE 2026',cls:'s-sim',topico:'Chegue 1h antes · leia o enunciado completo antes de marcar',lei:'Deixe os difíceis para o fim · 40min para a redação · zero chute'},
+      ],
+      5: [{time:'',disc:'',cls:'s-desc',topico:'',lei:''}],
+      6: [{time:'',disc:'',cls:'s-desc',topico:'',lei:''}],
+    }
+  }
+};
+
+const DIAS_NOMES = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const DIAS_ABBR  = ['DOM','SEG','TER','QUA','QUI','SEX','SAB'];
+
 // ── COUNTDOWN ──
 function tick(){
-  const d=new Date('2026-07-19T14:00:00-03:00'),n=new Date(),diff=d-n;
+  const n=new Date(), diff=PROVA-n;
   if(diff<=0)return;
   document.getElementById('cd-d').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
   document.getElementById('cd-h').textContent=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
   document.getElementById('cd-m').textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  const dias=Math.floor(diff/86400000);
+  const el=document.getElementById('visao-dias');
+  if(el) el.textContent=dias+' DIAS PARA A PROVA';
 }
-tick();setInterval(tick,30000);
+tick(); setInterval(tick,30000);
 
 // ── NAV ──
 function goPage(id,btn){
@@ -892,9 +1049,10 @@ function goPage(id,btn){
   document.getElementById('p-'+id).classList.add('on');
   btn.classList.add('on');
   window.scrollTo(0,0);
+  if(id==='crono') renderCrono();
 }
 
-// ── ACCORDION MATÉRIAS ──
+// ── ACCORDION ──
 function acc(btn){
   const body=btn.nextElementSibling;
   const arrow=btn.querySelector('.acc-arrow');
@@ -902,7 +1060,133 @@ function acc(btn){
   arrow.classList.toggle('open');
 }
 
-// ── TRACKER DATA (edital oficial) ──
+// ══════════════════════════════════════
+// CRONOGRAMA AUTOMÁTICO
+// ══════════════════════════════════════
+let cronoSemVis = getSemanaAtual();
+
+function renderCrono(){
+  renderHoje();
+  buildCronoNav();
+  renderSemana(cronoSemVis);
+}
+
+function renderHoje(){
+  const hoje = new Date();
+  const diaSemana = hoje.getDay(); // 0=dom
+  const semAtual = getSemanaAtual();
+  const diff = Math.floor((PROVA - hoje)/86400000);
+  const dataFmt = hoje.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+
+  const container = document.getElementById('crono-hoje');
+
+  if(diaSemana === 0){
+    container.innerHTML=`
+      <div class="crono-hoje-top">
+        <div><div class="crono-hoje-data">${dataFmt.toUpperCase()}</div><div class="crono-hoje-sem">SEMANA ${semAtual} · ${PLANO[semAtual]?.fase||''}</div></div>
+        <div class="crono-hoje-dias">${diff} dias restantes</div>
+      </div>
+      <div class="hoje-slot s-desc">
+        <div class="hoje-slot-time">DOMINGO</div>
+        <div class="hoje-slot-info">
+          <div class="hoje-slot-disc">Descanso Ativo</div>
+          <div class="hoje-slot-topico">Flashcards leves (máx 30min) · Exercício físico · Prepare-se para a semana</div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const semana = PLANO[semAtual];
+  if(!semana){ container.innerHTML='<div class="ok"><strong>Prova concluída ou fora do período de estudo.</strong></div>'; return; }
+
+  const slots = semana.dias[diaSemana] || [];
+
+  let html = `<div class="crono-hoje-top">
+    <div>
+      <div class="crono-hoje-data">${dataFmt.toUpperCase()}</div>
+      <div class="crono-hoje-sem">SEMANA ${semAtual} · ${semana.fase}</div>
+    </div>
+    <div class="crono-hoje-dias">${diff} dias restantes</div>
+  </div>`;
+
+  if(slots.length === 0 || (slots.length===1 && !slots[0].disc)){
+    html += `<div class="hoje-slot s-desc"><div class="hoje-slot-time">—</div><div class="hoje-slot-info"><div class="hoje-slot-disc">Descanso ou dia livre</div></div></div>`;
+  } else {
+    slots.forEach(s=>{
+      if(!s.disc) return;
+      html+=`<div class="hoje-slot ${s.cls}">
+        <div class="hoje-slot-time">${s.time}</div>
+        <div class="hoje-slot-info">
+          <div class="hoje-slot-disc">${s.disc}</div>
+          <div class="hoje-slot-topico">${s.topico}</div>
+          ${s.lei?`<div class="hoje-slot-lei">▸ ${s.lei}</div>`:''}
+        </div>
+      </div>`;
+    });
+  }
+  container.innerHTML = html;
+}
+
+function buildCronoNav(){
+  const nav = document.getElementById('crono-nav');
+  const semAtual = getSemanaAtual();
+  let html = '';
+  for(let i=1;i<=10;i++){
+    const on = i===cronoSemVis?' on':'';
+    const atual = i===semAtual?' style="border-color:var(--y);color:var(--y)"':'';
+    html+=`<button class="crono-nav-btn${on}" ${atual} onclick="mudarSem(${i},this)">S${i}</button>`;
+  }
+  nav.innerHTML = html;
+}
+
+function mudarSem(n, btn){
+  cronoSemVis = n;
+  document.querySelectorAll('.crono-nav-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderSemana(n);
+}
+
+function renderSemana(n){
+  const semana = PLANO[n];
+  const el = document.getElementById('crono-semana');
+  if(!semana){ el.innerHTML=''; return; }
+
+  let html = `<div class="semana-block">
+    <div class="semana-titulo">SEMANA ${n}</div>
+    <div class="semana-fase">${semana.fase}</div>`;
+
+  for(let dia=1;dia<=6;dia++){
+    const slots = semana.dias[dia]||[];
+    if(slots.length===0||(slots.length===1&&!slots[0].disc)) continue;
+    html+=`<div class="dia-bloco">
+      <div class="dia-hdr"><div class="ddot"></div>${DIAS_NOMES[dia].toUpperCase()}</div>`;
+    slots.forEach(s=>{
+      if(!s.disc) return;
+      html+=`<div class="slot ${s.cls}">
+        <div class="sl-t">${s.time}</div>
+        <div>
+          <div class="sl-n">${s.disc}</div>
+          <div class="sl-d">${s.topico}</div>
+          ${s.lei?`<div class="sl-lei">▸ ${s.lei}</div>`:''}
+        </div>
+      </div>`;
+    });
+    html+=`</div>`;
+  }
+
+  // domingo
+  html+=`<div class="dia-bloco">
+    <div class="dia-hdr"><div class="ddot" style="background:var(--muted)"></div>DOMINGO</div>
+    <div class="slot s-desc"><div class="sl-t">—</div><div><div class="sl-n">Descanso ativo</div><div class="sl-d">Flashcards leves · exercício físico · máx 30min de estudo</div></div></div>
+  </div>`;
+
+  html += `</div>`;
+  el.innerHTML = html;
+}
+
+// ══════════════════════════════════════
+// TRACKER
+// ══════════════════════════════════════
 const DISCS=[
   {id:'lp',   name:'Língua Portuguesa',         tipo:'BÁSICO',     itens:10, cor:'#4fc3f7', pct:0},
   {id:'mat',  name:'Matemática',                tipo:'BÁSICO',     itens:10, cor:'#ff8a65', pct:0},
@@ -918,21 +1202,20 @@ const DISCS=[
 ];
 
 function buildTracker(){
-  const list=document.getElementById('tr-list');
-  list.innerHTML='';
+  const list=document.getElementById('tr-list'); list.innerHTML='';
   DISCS.forEach((d,i)=>{
     const tc=d.pct>=80?'tg':d.pct>=50?'ty':d.pct>0?'tr':'tm';
     const tl=d.pct>=80?'DOMINADO':d.pct>=50?'PROGRESSO':d.pct>0?'FRACO':'INICIAR';
     list.innerHTML+=`<div class="disc-row">
-      <div class="disc-top">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div><div class="disc-name">${d.name}</div><div class="disc-meta">${d.tipo} · ${d.itens} ITENS</div></div>
         <div class="disc-right"><span class="tag ${tc}">${tl}</span><div class="disc-pct" id="dp-${d.id}">${d.pct}%</div></div>
       </div>
-      <input type="range" class="disc-slider" min="0" max="100" value="${d.pct}" style="-webkit-slider-thumb:{background:${d.cor}};accent-color:${d.cor}" oninput="updDisc(${i},this.value)">
+      <input type="range" class="disc-slider" min="0" max="100" value="${d.pct}" style="accent-color:${d.cor}" oninput="updDisc(${i},this.value)">
       <div class="pb"><div class="pb-f" id="pb-${d.id}" style="width:${d.pct}%;background:${d.cor}"></div></div>
     </div>`;
   });
-  buildChart();updTrackerStats();
+  buildChart(); updTrackerStats();
 }
 
 function updDisc(i,v){
@@ -950,38 +1233,36 @@ function updTrackerStats(){
 }
 
 function buildChart(){
-  const el=document.getElementById('bchart');
-  el.innerHTML='';
+  const el=document.getElementById('bchart'); el.innerHTML='';
   const abbr={lp:'LP',mat:'MAT',info:'INFO',al:'AL',leg:'LEG',const:'CONST',adm:'ADM',pp:'PP',pm:'PM',ppm:'PPM',dh:'DH'};
   DISCS.forEach(d=>{
-    const h=Math.max(2,Math.round(d.pct*.62));
+    const h=Math.max(2,Math.round(d.pct*.65));
     el.innerHTML+=`<div class="bc-col"><div class="bc-v" style="color:${d.cor}">${d.pct||''}</div><div class="bc-bar" style="height:${h}px;background:${d.cor};opacity:${.35+d.pct/165}"></div><div class="bc-lbl">${abbr[d.id]}</div></div>`;
   });
 }
 buildTracker();
 
-// ── QUESTÕES IA ──
+// ══════════════════════════════════════
+// QUESTÕES IA
+// ══════════════════════════════════════
 const Q_DISCS=[
-  {id:'lp',name:'Língua Portuguesa'},
-  {id:'const',name:'Dir. Constitucional'},
-  {id:'leg',name:'Legislação PMAL'},
-  {id:'adm',name:'Dir. Administrativo'},
-  {id:'dh',name:'Direitos Humanos'},
-  {id:'mat',name:'Matemática'},
-  {id:'al',name:'Conhec. Alagoas'},
-  {id:'pm',name:'Dir. Penal Militar'},
-  {id:'pp',name:'Dir. Proc. Penal'},
-  {id:'ppm',name:'Dir. Proc. Penal Militar'},
+  {id:'lp',name:'Língua Portuguesa'},{id:'const',name:'Dir. Constitucional'},
+  {id:'leg',name:'Legislação PMAL'},{id:'adm',name:'Dir. Administrativo'},
+  {id:'dh',name:'Direitos Humanos'},{id:'mat',name:'Matemática'},
+  {id:'al',name:'Conhec. Alagoas'},{id:'pm',name:'Dir. Penal Militar'},
+  {id:'pp',name:'Dir. Proc. Penal'},{id:'ppm',name:'Dir. Proc. Penal Militar'},
   {id:'info',name:'Informática'},
 ];
 let qSel=null,qSess={c:0,e:0,b:0},qGeradas=[];
 
-const qgrid=document.getElementById('qgrid');
-Q_DISCS.forEach(d=>{
-  const el=document.createElement('div');el.className='qchip';el.textContent=d.name;
-  el.onclick=()=>{document.querySelectorAll('.qchip').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');qSel=d;};
-  qgrid.appendChild(el);
-});
+(function(){
+  const g=document.getElementById('qgrid');
+  Q_DISCS.forEach(d=>{
+    const el=document.createElement('div');el.className='qchip';el.textContent=d.name;
+    el.onclick=()=>{document.querySelectorAll('.qchip').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');qSel=d;};
+    g.appendChild(el);
+  });
+})();
 
 async function gerarQ(){
   if(!qSel){alert('Selecione uma disciplina.');return;}
@@ -992,29 +1273,23 @@ async function gerarQ(){
   document.getElementById('q-list').innerHTML='';
   qSess={c:0,e:0,b:0};updQScore();
 
-  const prompt=`Você é especialista em concursos públicos brasileiros, banca Cebraspe, especificamente para o concurso PMAL 2026 (Polícia Militar de Alagoas - Soldado).
-
-Gere ${qtd} questões de "${qSel.name}" no estilo EXATO do Cebraspe:
-- Formato: afirmação para julgamento CERTO ou ERRADO
-- Nível: médio a difícil, com pegadinhas típicas do Cebraspe
-- Conteúdo: baseado no edital oficial PMAL 2026
-- Gabarito: CERTO ou ERRADO
-- Explicação: 2 a 3 frases explicando o gabarito
-
-Responda SOMENTE em JSON válido, sem markdown, sem texto antes ou depois:
-{"questoes":[{"enunciado":"texto","gabarito":"CERTO","explicacao":"explicação"}]}`;
+  const prompt=`Você é especialista em concursos públicos brasileiros, banca Cebraspe, para o concurso PMAL 2026 (Soldado PM de Alagoas).
+Gere ${qtd} questões de "${qSel.name}" no estilo EXATO Cebraspe (afirmação certo/errado), nível médio-difícil, com pegadinhas reais.
+Responda SOMENTE em JSON válido sem markdown:
+{"questoes":[{"enunciado":"texto","gabarito":"CERTO","explicacao":"explicação 2-3 frases"}]}`;
 
   try{
     const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
     const data=await res.json();
     let txt=data.content.map(b=>b.text||'').join('').replace(/```json|```/g,'').trim();
-    const p=JSON.parse(txt);
-    qGeradas=p.questoes;renderQ(qGeradas);
+    qGeradas=JSON.parse(txt).questoes;
+    renderQ(qGeradas);
     document.getElementById('q-sbar').style.display='flex';
   }catch(e){
-    document.getElementById('q-list').innerHTML='<div class="alert">Erro ao gerar questões. Tente novamente.</div>';
+    document.getElementById('q-list').innerHTML='<div class="alert">Erro ao gerar. Tente novamente.</div>';
   }
-  document.getElementById('q-load').style.display='none';btn.disabled=false;
+  document.getElementById('q-load').style.display='none';
+  btn.disabled=false;
 }
 
 function renderQ(qs){
@@ -1035,17 +1310,16 @@ function renderQ(qs){
 }
 
 function respQ(i,resp,btn){
-  const q=qGeradas[i];const card=document.getElementById('qc-'+i);const fb=document.getElementById('qf-'+i);
+  const q=qGeradas[i],card=document.getElementById('qc-'+i),fb=document.getElementById('qf-'+i);
   card.querySelectorAll('.qb').forEach(b=>{b.classList.remove('on');b.disabled=true;});
   btn.classList.add('on');
   if(!card.dataset.r){
-    if(resp==='BRANCO'){qSess.b++;}
-    else if(resp===q.gabarito){qSess.c++;}
-    else{qSess.e++;}
+    if(resp==='BRANCO')qSess.b++;
+    else if(resp===q.gabarito)qSess.c++;
+    else qSess.e++;
     card.dataset.r='1';
-    // update tracker
     const d=DISCS.find(x=>x.id===qSel.id);
-    if(d){const t=qSess.c+qSess.e;if(t>0){d.pct=Math.round(qSess.c/t*100);}}
+    if(d){const t=qSess.c+qSess.e;if(t>0)d.pct=Math.round(qSess.c/t*100);}
   }
   if(resp==='BRANCO'){fb.className='q-fb ne show';fb.innerHTML=`<div class="q-fb-g">⬜ BRANCO — Gabarito: ${q.gabarito}</div>${q.explicacao}`;}
   else if(resp===q.gabarito){fb.className='q-fb ok show';fb.innerHTML=`<div class="q-fb-g">✅ CORRETO!</div>${q.explicacao}`;}
@@ -1063,11 +1337,11 @@ function updQScore(){
 }
 function resetQ(){document.getElementById('q-list').innerHTML='';document.getElementById('q-sbar').style.display='none';qSess={c:0,e:0,b:0};qGeradas=[];}
 
-// ── SIMULADOR ──
+// ══════════════════════════════════════
+// SIMULADOR
+// ══════════════════════════════════════
 function calcSim(){
-  const c=+document.getElementById('sc').value||0;
-  const e=+document.getElementById('se').value||0;
-  const b=+document.getElementById('sb').value||0;
+  const c=+document.getElementById('sc').value||0,e=+document.getElementById('se').value||0;
   const pts=c-e,resp=c+e,taxa=resp?Math.round(c/resp*100):0;
   const el=document.getElementById('sim-pts');el.textContent=pts;el.className='sim-pts '+(pts>=60?'p':'f');
   document.getElementById('sim-ac').textContent=taxa+'%';
@@ -1083,64 +1357,57 @@ function calcDec(){
   const v=+document.getElementById('cert').value;
   document.getElementById('cert-v').textContent=v+'%';
   const el=document.getElementById('dec-r');
-  if(v>=65){el.style.color='var(--g)';el.textContent='✅ RESPONDA — valor esperado positivo.';}
-  else if(v>=50){el.style.color='var(--y)';el.textContent='⚠️ BORDERLINE — só se eliminou ao menos 1 alternativa.';}
-  else{el.style.color='var(--r)';el.textContent='✗ DEIXE EM BRANCO — valor esperado negativo. 0 > −1.';}
+  if(v>=65){el.style.color='var(--g)';el.textContent='✅ RESPONDA — probabilidade favorável.';}
+  else if(v>=50){el.style.color='var(--y)';el.textContent='⚠️ BORDERLINE — só se eliminou ao menos uma opção.';}
+  else{el.style.color='var(--r)';el.textContent='✗ DEIXE EM BRANCO — 0 é melhor que −1.';}
 }
 calcDec();
 
-// ── FLASHCARDS (edital oficial) ──
+// ══════════════════════════════════════
+// FLASHCARDS
+// ══════════════════════════════════════
 const FC=[
-  // LEGISLAÇÃO PMAL
-  {cat:'LEGISLAÇÃO PMAL',q:'Qual lei institui o Estatuto dos Policiais Militares de Alagoas?',a:'Lei Estadual nº 5.346/1992. Regula os direitos, deveres, prerrogativas e garantias dos policiais militares do Estado de Alagoas.'},
-  {cat:'LEGISLAÇÃO PMAL',q:'Qual decreto aprova o Regulamento Disciplinar da PMAL?',a:'Decreto Estadual nº 37.042/1996. Estabelece as normas de comportamento disciplinar, infrações e penalidades aplicáveis aos policiais militares de Alagoas.'},
-  {cat:'LEGISLAÇÃO PMAL',q:'O que é crime hediondo? Cite 3 exemplos previstos na Lei 8.072/1990.',a:'Crime de maior gravidade, sujeito a penas mais rígidas e sem benefícios como fiança e anistia. Exemplos: homicídio doloso qualificado, estupro, latrocínio, extorsão mediante sequestro, tráfico de drogas.'},
-  {cat:'LEGISLAÇÃO PMAL',q:'A Lei Maria da Penha (11.340/2006) aplica-se a qual situação?',a:'Violência doméstica e familiar contra a mulher. Cria mecanismos de coibição e prevenção, independentemente de orientação sexual. Não exige coabitação entre agressor e vítima.'},
-  {cat:'LEGISLAÇÃO PMAL',q:'O que configura abuso de autoridade conforme a Lei 13.869/2019?',a:'Ação ou omissão do agente público que atente contra a dignidade da pessoa humana, constrange ilegalmente, priva de liberdade sem justa causa ou submete alguém a sofrimento físico/mental desnecessário. Dolo específico: prejudicar, beneficiar ou satisfazer interesse pessoal.'},
-  {cat:'LEGISLAÇÃO PMAL',q:'O que é prisão temporária (Lei 7.960/1989) e qual seu prazo?',a:'Prisão decretada pelo juiz a pedido da autoridade policial ou MP durante investigação. Prazo: 5 dias (prorrogável por mais 5) para crimes comuns. Para crimes hediondos: 30 dias (prorrogável por mais 30).'},
-  {cat:'LEGISLAÇÃO PMAL',q:'O ECA (Lei 8.069/1990) define criança e adolescente como:',a:'Criança: pessoa com até 12 anos de idade incompletos. Adolescente: entre 12 e 18 anos. O ECA adota a doutrina da proteção integral, sendo toda criança e adolescente sujeito de direitos.'},
-  // CONSTITUIÇÃO
-  {cat:'DIR. CONSTITUCIONAL',q:'O art. 144 da CF/88 trata de qual tema?',a:'Segurança Pública. Estabelece como órgãos: Polícia Federal, Polícia Rodoviária Federal, Polícia Ferroviária Federal, Polícias Civis, Polícias Militares e Corpos de Bombeiros Militares. As PMs fazem policiamento ostensivo.'},
-  {cat:'DIR. CONSTITUCIONAL',q:'Qual a diferença entre direitos e garantias fundamentais?',a:'Direitos são bens jurídicos em si (ex: direito à vida, liberdade). Garantias são instrumentos de proteção dos direitos (ex: habeas corpus protege a liberdade de locomoção, mandado de segurança protege direito líquido e certo).'},
-  {cat:'DIR. CONSTITUCIONAL',q:'O habeas corpus protege qual direito e em que casos cabe?',a:'Protege o direito de locomoção (liberdade de ir e vir). Cabe quando alguém sofre ou está na iminência de sofrer violência ou coação ilegal em sua liberdade de locomoção. Pode ser preventivo (salvo-conduto) ou liberatório.'},
-  // DIR ADMINISTRATIVO
-  {cat:'DIR. ADMINISTRATIVO',q:'Quais são os 5 princípios expressos da Administração Pública? (Art. 37, CF/88)',a:'LIMPE — Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência. Além desses, existem princípios implícitos: razoabilidade, proporcionalidade, autotutela, supremacia do interesse público.'},
-  {cat:'DIR. ADMINISTRATIVO',q:'O que é o princípio da Legalidade para a Administração Pública?',a:'A Administração só pode fazer o que a lei expressamente autoriza — inversamente ao particular, que pode fazer tudo o que a lei não proíbe. Base do Estado de Direito.'},
-  {cat:'DIR. ADMINISTRATIVO',q:'O que é poder discricionário? Diferença de poder vinculado.',a:'Poder vinculado: a lei não deixa margem de escolha — a decisão é única. Poder discricionário: a lei dá ao administrador margem de escolha dentro dos limites legais (conveniência e oportunidade). O mérito administrativo só cabe ao poder discricionário.'},
-  // DIR PENAL MILITAR
-  {cat:'DIR. PENAL MILITAR',q:'Qual a diferença entre crime propriamente militar e impropriamente militar?',a:'Propriamente militar: só pode ser cometido por militar e só existe na lei penal militar (ex: deserção, abandono de posto, insubordinação). Impropriamente militar: previsto na lei comum, mas que, em certas condições, torna-se crime militar (ex: homicídio cometido por militar contra militar em serviço).'},
-  {cat:'DIR. PENAL MILITAR',q:'O que é deserção no CPM?',a:'Crime militar próprio pelo qual o militar ausenta-se sem licença do lugar de serviço por mais de 8 dias consecutivos (praça) ou se evade durante missão. É crime inafiançável.'},
-  {cat:'DIR. PENAL MILITAR',q:'O que é insubordinação no Direito Penal Militar?',a:'Recusa de obediência a ordem legal de superior hierárquico ou prática de violência contra ele. Crime próprio militar que ataca a hierarquia, base institucional das Forças Armadas e PMs.'},
-  // DIR PROC PENAL
-  {cat:'DIR. PROCESSUAL PENAL',q:'Quais são as características do inquérito policial?',a:'Inquisitorial (sem contraditório e ampla defesa plenos), escrito, sigiloso, oficialidade (presidido por delegado), obrigatoriedade (crimes de ação penal pública), dispensabilidade (MP pode oferecer denúncia sem ele), indisponibilidade.'},
-  {cat:'DIR. PROCESSUAL PENAL',q:'Qual a diferença entre ação penal pública incondicionada e condicionada?',a:'Incondicionada: MP oferece denúncia independentemente da vontade da vítima (ex: homicídio). Condicionada: depende de representação da vítima ou requisição do Ministro da Justiça (ex: ameaça, crimes contra a honra). Privada: promovida pela própria vítima.'},
-  // DIREITOS HUMANOS
-  {cat:'DIREITOS HUMANOS',q:'Quais são as gerações (dimensões) dos Direitos Humanos?',a:'1ª geração: direitos civis e políticos (liberdades negativas — Estado não interfere). 2ª geração: direitos sociais, econômicos e culturais (prestações positivas do Estado). 3ª geração: direitos difusos e coletivos (fraternidade — meio ambiente, paz, desenvolvimento).'},
-  {cat:'DIREITOS HUMANOS',q:'O que é o Sistema Interamericano de Direitos Humanos?',a:'Sistema de proteção no âmbito da OEA (Organização dos Estados Americanos). Principais órgãos: Comissão Interamericana de DH (recebe denúncias) e Corte Interamericana de DH (órgão jurisdicional, sede em San José/CR). O Brasil reconhece a jurisdição da Corte.'},
-  // CONHEC. ALAGOAS
-  {cat:'CONHEC. ALAGOAS',q:'Como ocorreu a emancipação política de Alagoas?',a:'Alagoas era subordinada à Capitania de Pernambuco. Tornou-se Capitania Geral autônoma em 1817 e foi elevada à condição de Província em 1821, separando-se definitivamente de Pernambuco.'},
-  {cat:'CONHEC. ALAGOAS',q:'Onde ficava o Quilombo dos Palmares? Por que era importante?',a:'Localizado na Serra da Barriga, atual município de União dos Palmares/AL. Foi o maior quilombo das Américas, símbolo de resistência à escravidão. Zumbi dos Palmares foi seu último e principal líder, morto em 1695. O 20 de novembro é o Dia da Consciência Negra em sua homenagem.'},
-  {cat:'CONHEC. ALAGOAS',q:'Quais são as principais regiões geográficas de Alagoas?',a:'Litoral (costa atlântica com praias e lagoas), Zona da Mata (cultivo de cana-de-açúcar), Agreste (transição, pecuária) e Sertão (semiárido, convivência com a seca). O Rio São Francisco delimita a fronteira sul.'},
-  // MATEMÁTICA
-  {cat:'MATEMÁTICA',q:'Qual a fórmula do juro composto e o que diferencia do simples?',a:'Montante composto: M = C(1+i)^n. No juro simples, os juros incidem sempre sobre o capital inicial. No juro composto, incidem sobre o montante acumulado (juros sobre juros). Para prazos curtos, o simples é maior; para prazos longos, o composto supera.'},
-  {cat:'MATEMÁTICA',q:'O que são taxas equivalentes? Como identificá-las?',a:'Duas taxas são equivalentes quando aplicadas a um mesmo capital pelo mesmo prazo geram o mesmo montante. Ex: taxa mensal equivalente à taxa anual. Fórmula: (1 + i_mensal)^12 = (1 + i_anual). Cebraspe cobra muito no contexto de capitalização.'},
-  // INFORMÁTICA
-  {cat:'INFORMÁTICA',q:'O que é phishing e como se proteger?',a:'Técnica de engenharia social onde criminosos se passam por entidades confiáveis para roubar dados. Proteção: desconfiar de links em e-mails, verificar o remetente, não clicar em pop-ups suspeitos, usar autenticação em dois fatores.'},
-  {cat:'INFORMÁTICA',q:'Qual a diferença entre vírus, worm e trojan (cavalo de Troia)?',a:'Vírus: precisa de arquivo hospedeiro para se propagar. Worm: se propaga sozinho pela rede sem precisar de hospedeiro. Trojan: se disfarça de programa legítimo para enganar o usuário — não se replica sozinho.'},
+  {cat:'LEGISLAÇÃO PMAL',q:'Qual lei institui o Estatuto dos Policiais Militares de Alagoas?',a:'Lei Estadual nº 5.346/1992. Regula direitos, deveres, prerrogativas e garantias dos PMs de Alagoas.'},
+  {cat:'LEGISLAÇÃO PMAL',q:'Qual decreto aprova o Regulamento Disciplinar da PMAL?',a:'Decreto Estadual nº 37.042/1996. Estabelece comportamento disciplinar, infrações e penalidades dos PMs de Alagoas.'},
+  {cat:'LEGISLAÇÃO PMAL',q:'O que é crime hediondo? Cite 3 exemplos da Lei 8.072/1990.',a:'Crime de máxima gravidade, sem fiança, graça ou anistia. Ex: homicídio qualificado, estupro, latrocínio, extorsão mediante sequestro.'},
+  {cat:'LEGISLAÇÃO PMAL',q:'A Lei Maria da Penha (11.340/2006) aplica-se a qual situação?',a:'Violência doméstica e familiar contra a mulher. Não exige coabitação. Abrange violência física, psicológica, sexual, patrimonial e moral.'},
+  {cat:'LEGISLAÇÃO PMAL',q:'O que configura abuso de autoridade (Lei 13.869/2019)?',a:'Ação ou omissão do agente público com dolo específico de prejudicar, beneficiar ou satisfazer interesse pessoal. Exige dolo — não há modalidade culposa.'},
+  {cat:'LEGISLAÇÃO PMAL',q:'Prazo da prisão temporária (Lei 7.960/1989) — crime comum x hediondo?',a:'Crime comum: 5 dias (prorrogável por +5). Crimes hediondos: 30 dias (prorrogável por +30). Decretada pelo juiz a requerimento do delegado ou MP.'},
+  {cat:'LEGISLAÇÃO PMAL',q:'O ECA (Lei 8.069/1990) define criança e adolescente como:',a:'Criança: até 12 anos incompletos. Adolescente: 12 a 18 anos. Doutrina da proteção integral — são sujeitos de direitos, não objetos de tutela.'},
+  {cat:'LEGISLAÇÃO PMAL',q:'O que é o crime organizado conforme a Lei 12.850/2013?',a:'Associação de 4 ou mais pessoas estruturalmente ordenada, com divisão de tarefas, para obter vantagem de qualquer natureza mediante prática de infrações penais graves. Prevê colaboração premiada e infiltração policial.'},
+  {cat:'DIR. CONSTITUCIONAL',q:'O art. 144 CF/88 — quais são os órgãos de segurança pública?',a:'Polícia Federal, Polícia Rodoviária Federal, Polícia Ferroviária Federal, Polícias Civis, Polícias Militares e Corpos de Bombeiros Militares. PMs: policiamento ostensivo e preservação da ordem pública.'},
+  {cat:'DIR. CONSTITUCIONAL',q:'Qual a diferença entre direitos e garantias fundamentais?',a:'Direitos são os bens jurídicos protegidos (vida, liberdade, propriedade). Garantias são os instrumentos de proteção (HC protege locomoção; MS protege direito líquido e certo).'},
+  {cat:'DIR. CONSTITUCIONAL',q:'Habeas corpus — quando cabe e o que protege?',a:'Protege o direito de locomoção. Cabe quando alguém sofre ou está na iminência de sofrer violência ou coação ilegal em sua liberdade. Pode ser liberatório (soltar) ou preventivo (salvo-conduto).'},
+  {cat:'DIR. CONSTITUCIONAL',q:'O que é mandado de segurança?',a:'Protege direito líquido e certo não amparado por HC ou HD, lesado ou ameaçado por ato de autoridade pública ou delegado de função pública. Precisa de prova pré-constituída.'},
+  {cat:'DIR. ADMINISTRATIVO',q:'Quais são os 5 princípios expressos da Adm. Pública? (Art. 37 CF/88)',a:'LIMPE: Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência. Além deles existem princípios implícitos: razoabilidade, proporcionalidade, autotutela, supremacia do interesse público.'},
+  {cat:'DIR. ADMINISTRATIVO',q:'Princípio da Legalidade para a Adm. Pública vs. para o particular:',a:'Particular: pode fazer tudo que a lei não proíbe. Administração Pública: só pode fazer o que a lei expressamente autoriza ou permite. Base do Estado Democrático de Direito.'},
+  {cat:'DIR. ADMINISTRATIVO',q:'O que é responsabilidade civil objetiva do Estado?',a:'O Estado responde pelos danos causados por seus agentes independentemente de culpa ou dolo (teoria do risco administrativo). Art. 37, §6º CF/88. Exceção: culpa exclusiva da vítima ou força maior.'},
+  {cat:'DIR. PENAL MILITAR',q:'Crime propriamente militar x impropriamente militar:',a:'Propriamente: só pode ser cometido por militar, só existe no CPM (ex: deserção, insubordinação, abandono de posto). Impropriamente: previsto também na lei comum, torna-se militar em certas condições (ex: homicídio de militar contra militar em serviço).'},
+  {cat:'DIR. PENAL MILITAR',q:'O que é deserção no CPM e qual o prazo?',a:'Ausência sem licença do lugar de serviço por mais de 8 dias consecutivos (praça). Crime inafiançável e imprescritível enquanto durar a condição de militar.'},
+  {cat:'DIR. PROCESSUAL PENAL',q:'Características do inquérito policial:',a:'Inquisitorial (sem contraditório pleno), escrito, sigiloso, oficioso, dispensável (MP pode denunciar sem ele), indisponível (não pode ser arquivado pelo delegado).'},
+  {cat:'DIR. PROCESSUAL PENAL',q:'Diferença entre ação penal pública incondicionada e condicionada:',a:'Incondicionada: MP denuncia sem precisar de autorização da vítima (ex: homicídio). Condicionada: depende de representação da vítima ou requisição do Min. da Justiça (ex: ameaça, alguns crimes contra a honra).'},
+  {cat:'DIREITOS HUMANOS',q:'Três gerações (dimensões) dos Direitos Humanos:',a:'1ª: direitos civis e políticos (liberdades — Estado não interfere). 2ª: direitos sociais, econômicos, culturais (prestações positivas do Estado). 3ª: direitos difusos e coletivos (meio ambiente, paz, desenvolvimento).'},
+  {cat:'DIREITOS HUMANOS',q:'O que é o Sistema Interamericano de DH?',a:'Sistema de proteção no âmbito da OEA. Órgãos: Comissão Interamericana (recebe petições, investiga) e Corte Interamericana de DH (jurisdição contenciosa e consultiva, sede em San José/CR). Brasil reconhece sua jurisdição.'},
+  {cat:'CONHEC. ALAGOAS',q:'Como ocorreu a emancipação política de Alagoas?',a:'Alagoas era subordinada à Capitania de Pernambuco. Tornou-se Capitania Geral autônoma em 1817 e foi elevada à Província em 1821, separando-se definitivamente de Pernambuco.'},
+  {cat:'CONHEC. ALAGOAS',q:'Quilombo dos Palmares — localização, líder e importância:',a:'Serra da Barriga, atual União dos Palmares/AL. Maior quilombo das Américas. Líder: Zumbi dos Palmares (morto em 20/11/1695). O 20 de novembro é o Dia da Consciência Negra em sua homenagem.'},
+  {cat:'MATEMÁTICA',q:'Fórmula do juro composto e diferença do juro simples:',a:'Composto: M = C(1+i)^n. Simples: juros incidem sempre sobre o capital inicial. Composto: juros sobre juros. Para prazos curtos simples > composto; para prazos longos composto > simples.'},
+  {cat:'MATEMÁTICA',q:'O que são taxas equivalentes?',a:'Duas taxas são equivalentes quando geram o mesmo montante no mesmo prazo. Fórmula: (1 + i_mensal)^12 = (1 + i_anual). Muito cobrado pelo Cebraspe em contexto de capitalização.'},
+  {cat:'INFORMÁTICA',q:'Diferença entre vírus, worm e trojan:',a:'Vírus: precisa de arquivo hospedeiro para se propagar. Worm: se propaga sozinho pela rede sem hospedeiro. Trojan: se disfarça de programa legítimo para enganar o usuário, não se replica sozinho.'},
+  {cat:'INFORMÁTICA',q:'O que é phishing e como se proteger?',a:'Engenharia social onde criminosos simulam entidades confiáveis para roubar dados. Proteção: desconfiar de links suspeitos, verificar remetente, autenticação em dois fatores, não inserir senhas em sites não verificados.'},
 ];
 
 let fcIdx=0,fcFilt='TODOS',fcList=[...FC],fcFlipped=false,fcSeiCnt=0,fcNaoCnt=0;
 
-function buildFcFilter(){
+(function buildFcFilter(){
   const cats=['TODOS',...new Set(FC.map(f=>f.cat))];
   const el=document.getElementById('fc-filter');el.innerHTML='';
   cats.forEach(c=>{
     const b=document.createElement('button');b.className='fcf'+(c==='TODOS'?' on':'');b.textContent=c;
-    b.onclick=()=>{document.querySelectorAll('.fcf').forEach(x=>x.classList.remove('on'));b.classList.add('on');fcFilt=c;fcList=c==='TODOS'?[...FC]:FC.filter(f=>f.cat===c);fcIdx=0;fcFlipped=false;renderFc();};
+    b.onclick=()=>{document.querySelectorAll('.fcf').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+      fcFilt=c;fcList=c==='TODOS'?[...FC]:FC.filter(f=>f.cat===c);fcIdx=0;fcFlipped=false;renderFc();};
     el.appendChild(b);
   });
-}
-buildFcFilter();
+})();
 
 function renderFc(){
   const f=fcList[fcIdx];
@@ -1155,44 +1422,18 @@ function renderFc(){
 }
 renderFc();
 
-function fcFlip(){
-  fcFlipped=!fcFlipped;
-  document.getElementById('fc-card').classList.toggle('flip',fcFlipped);
-  document.getElementById('fc-result').style.display=fcFlipped?'flex':'none';
-}
+function fcFlip(){fcFlipped=!fcFlipped;document.getElementById('fc-card').classList.toggle('flip',fcFlipped);document.getElementById('fc-result').style.display=fcFlipped?'flex':'none';}
 function fcGo(d){fcIdx=(fcIdx+d+fcList.length)%fcList.length;renderFc();}
 function fcShuf(){fcList.sort(()=>Math.random()-.5);fcIdx=0;renderFc();}
-function fcRate(ok){
-  if(ok)fcSeiCnt++;else fcNaoCnt++;
-  document.getElementById('fc-sei').textContent=fcSeiCnt;
-  document.getElementById('fc-nao').textContent=fcNaoCnt;
-  fcGo(1);
-}
+function fcRate(ok){if(ok)fcSeiCnt++;else fcNaoCnt++;document.getElementById('fc-sei').textContent=fcSeiCnt;document.getElementById('fc-nao').textContent=fcNaoCnt;fcGo(1);}
 
-// ── REDAÇÃO ──
-const TEMAS=[
-  'Segurança pública e a integração entre polícia e comunidade',
-  'O papel das redes sociais na segurança pública brasileira',
-  'Violência urbana: causas, consequências e políticas de prevenção',
-  'Direitos humanos e a atuação da polícia militar',
-  'Tráfico de drogas e o impacto na segurança pública do Nordeste',
-  'O feminicídio e as falhas do Estado na proteção da mulher',
-  'Tecnologia e inovação no combate ao crime',
-  'Desafios da segurança pública em Alagoas',
-  'A importância da educação na prevenção da criminalidade',
-  'Corrupção policial: causas, consequências e formas de combate',
-  'Desenvolvimento sustentável e segurança ambiental no Brasil',
-  'Relações internacionais e o crime organizado transnacional',
-];
+// ══════════════════════════════════════
+// REDAÇÃO
+// ══════════════════════════════════════
+const TEMAS=['Segurança pública e a integração entre polícia e comunidade','O papel das redes sociais na segurança pública brasileira','Violência urbana: causas, consequências e prevenção','Direitos humanos e a atuação da polícia militar','Tráfico de drogas e o impacto no Nordeste','O feminicídio e as falhas do Estado na proteção da mulher','Tecnologia e inovação no combate ao crime','Desafios da segurança pública em Alagoas','Educação como prevenção da criminalidade','Corrupção policial: causas e formas de combate','Desenvolvimento sustentável e segurança ambiental','Crime organizado e relações internacionais'];
 let temaIdx=0;
 
-function novoTema(){
-  temaIdx=(temaIdx+1)%TEMAS.length;
-  document.getElementById('red-tema').textContent=TEMAS[temaIdx];
-  document.getElementById('r-area').value='';
-  document.getElementById('r-fb').className='red-fb';
-  updRed();
-}
+function novoTema(){temaIdx=(temaIdx+1)%TEMAS.length;document.getElementById('red-tema').textContent=TEMAS[temaIdx];document.getElementById('r-area').value='';document.getElementById('r-fb').className='red-fb';updRed();}
 
 function updRed(){
   const txt=document.getElementById('r-area').value;
@@ -1209,28 +1450,13 @@ function updRed(){
 
 async function analisarRed(){
   const txt=document.getElementById('r-area').value.trim();
-  if(txt.length<80){alert('Escreva ao menos um parágrafo completo antes de analisar.');return;}
+  if(txt.length<80){alert('Escreva ao menos um parágrafo antes de analisar.');return;}
   const btn=document.getElementById('r-btn');btn.disabled=true;btn.textContent='⚙ Analisando...';
-  const tema=TEMAS[temaIdx];
-  const prompt=`Você é avaliador de redações dissertativas de concurso público brasileiro (banca Cebraspe, PMAL 2026 - Soldado).
-
-Tema: "${tema}"
-
-REDAÇÃO PARA AVALIAÇÃO:
-${txt}
-
-Avalie criticamente e retorne SOMENTE JSON válido, sem markdown:
-{
-  "nota": (número 0-30, inteiro),
-  "aprovado": (true se >=15),
-  "itens": [
-    {"tipo":"ok","titulo":"PONTO FORTE","descricao":"descrição concisa"},
-    {"tipo":"warn","titulo":"MELHORAR","descricao":"descrição concisa"},
-    {"tipo":"err","titulo":"PROBLEMA","descricao":"descrição concisa"}
-  ]
-}
-Critérios: estrutura dissertativa (intro/desenv/conclusão com proposta), argumentação e evidências, coesão e coerência, adequação ao tema, nível de formalidade, presença de proposta de intervenção.`;
-
+  const prompt=`Avaliador de redação dissertativa de concurso público (Cebraspe, PMAL 2026).
+Tema: "${TEMAS[temaIdx]}"
+REDAÇÃO: ${txt}
+Retorne SOMENTE JSON válido sem markdown:
+{"nota":(0-30),"aprovado":(true/false),"itens":[{"tipo":"ok","titulo":"TÍTULO","descricao":"descrição"},{"tipo":"warn","titulo":"TÍTULO","descricao":"descrição"},{"tipo":"err","titulo":"TÍTULO","descricao":"descrição"}]}`;
   const fb=document.getElementById('r-fb');
   try{
     const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,messages:[{role:'user',content:prompt}]})});
@@ -1240,28 +1466,11 @@ Critérios: estrutura dissertativa (intro/desenv/conclusão com proposta), argum
     document.getElementById('r-nota').textContent=r.nota+'/30';
     document.getElementById('r-nota').style.color=r.aprovado?'var(--g)':'var(--r)';
     const cor=r.aprovado?'var(--g)':'var(--r)';
-    let html=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:2px">NOTA ESTIMADA IA</div>
-      <div style="font-family:var(--mono);font-size:28px;font-weight:700;color:${cor}">${r.nota}/30</div>
-    </div>
-    <div style="text-align:center;padding:8px;background:${r.aprovado?'rgba(0,229,160,.07)':'rgba(255,79,79,.07)'};border-radius:6px;font-family:var(--head);font-size:15px;font-weight:700;color:${cor};margin-bottom:10px">
-      ${r.aprovado?'✅ APROVADO NA REDAÇÃO':'❌ REPROVADO — Abaixo de 15 pontos'}
-    </div>`;
-    r.itens.forEach(item=>{
-      html+=`<div class="rfi ${item.tipo}"><strong>${item.titulo}:</strong> ${item.descricao}</div>`;
-    });
+    let html=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:2px">NOTA ESTIMADA IA</div><div style="font-family:var(--mono);font-size:32px;font-weight:700;color:${cor}">${r.nota}/30</div></div><div style="text-align:center;padding:10px;background:${r.aprovado?'rgba(0,229,160,.07)':'rgba(255,79,79,.07)'};border-radius:7px;font-family:var(--head);font-size:17px;font-weight:700;color:${cor};margin-bottom:12px">${r.aprovado?'✅ APROVADO NA REDAÇÃO':'❌ REPROVADO — Abaixo de 15 pontos'}</div>`;
+    r.itens.forEach(item=>{html+=`<div class="rfi ${item.tipo}"><strong>${item.titulo}:</strong> ${item.descricao}</div>`;});
     fb.innerHTML=html;fb.className='red-fb show';
-  }catch(e){
-    fb.innerHTML='<div class="alert">Erro ao analisar. Tente novamente.</div>';fb.className='red-fb show';
-  }
+  }catch(e){fb.innerHTML='<div class="alert">Erro ao analisar. Tente novamente.</div>';fb.className='red-fb show';}
   btn.disabled=false;btn.textContent='⚡ ANALISAR COM IA';
-}
-
-// ── CRONOGRAMA ──
-function cronoTab(id,btn){
-  document.querySelectorAll('.cc').forEach(c=>c.classList.remove('on'));
-  document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('on'));
-  document.getElementById('crono-'+id).classList.add('on');btn.classList.add('on');
 }
 </script>
 </body>
